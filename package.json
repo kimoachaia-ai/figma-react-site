@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/images/check-images.mjs && vite build",
+    "build": "node scripts/images/check-images.mjs && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:client": "vite build",
+    "build:server": "vite build --ssr src/entry-server.tsx --outDir dist-ssr",
+    "prerender": "node scripts/prerender.mjs",
     "preview": "vite preview",
     "images:fetch": "node scripts/images/fetch-sources.mjs",
     "images:build": "node scripts/images/build-images.mjs",

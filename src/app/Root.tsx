@@ -1,40 +1,49 @@
 import { Outlet, useLocation } from "react-router";
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
 import { Header } from "./components/Header";
 import { Footer } from "./components/Footer";
-import '../i18n/index';
-import i18n from '../i18n/index';
+import { SeoManager } from "./components/SeoManager";
+import "../i18n/index";
+import i18n from "../i18n/index";
+import { langFromPathname } from "./locale";
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
+// Avoids React's SSR warning for useLayoutEffect while still applying language
+// and scroll updates before the browser paints on the client.
+const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+function ScrollManager() {
+  const location = useLocation();
+
   useEffect(() => {
+    if (location.hash) {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const frame = requestAnimationFrame(() => {
+        const target = document.getElementById(id);
+        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        else window.scrollTo({ top: 0, behavior: "instant" });
+      });
+      return () => cancelAnimationFrame(frame);
+    }
     window.scrollTo({ top: 0, behavior: "instant" });
-  }, [pathname]);
+  }, [location.key, location.pathname, location.hash]);
+
   return null;
 }
 
 export function Root() {
-  useEffect(() => {
-    const applyLanguage = (lng: string) => {
-      document.documentElement.dir = lng === 'ar' ? 'rtl' : 'ltr';
-      document.documentElement.lang = lng;
-    };
-    applyLanguage(i18n.language);
-    i18n.on('languageChanged', applyLanguage);
-    return () => i18n.off('languageChanged', applyLanguage);
-  }, []);
+  const location = useLocation();
+  const lang = langFromPathname(location.pathname);
 
-  useEffect(() => {
-    const handler = (lng: string) => {
-      localStorage.setItem('lang', lng);
-    };
-    i18n.on('languageChanged', handler);
-    return () => i18n.off('languageChanged', handler);
-  }, []);
+  useIsomorphicLayoutEffect(() => {
+    if (i18n.language !== lang) i18n.changeLanguage(lang);
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  }, [lang]);
 
   return (
     <div className="min-h-screen bg-[#0A0806]">
-      <ScrollToTop />
+      <SeoManager />
+      <ScrollManager />
       <Header />
       <Outlet />
       <Footer />

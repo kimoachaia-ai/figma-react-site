@@ -49,9 +49,10 @@ const inputClass =
 
 const labelClass = "block text-[#8B7355] mb-2 text-sm font-medium";
 
-export function Contact() {
+export function Contact({ titleAs = "h2" }: { titleAs?: "h1" | "h2" }) {
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
+  const Heading = titleAs;
 
   const initCategory = searchParams.get("category") ?? "";
   const initDoorType = searchParams.get("doorType") ?? "";
@@ -192,12 +193,12 @@ export function Contact() {
           <span className="text-[#C4A57B] text-sm tracking-widest uppercase font-medium">
             {t('contact.badge')}
           </span>
-          <h2
+          <Heading
             className="text-5xl leading-tight text-[#D4C5B0] mt-4 mb-6"
             style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
           >
             {t('contact.title')}
-          </h2>
+          </Heading>
           <p className="text-[#8B7355] text-lg leading-relaxed">
             {t('contact.subtitle')}
           </p>

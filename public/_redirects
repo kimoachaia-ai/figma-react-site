@@ -1,0 +1,7 @@
+# Cloudflare Pages redirects
+# Legacy folding-doors URLs now live under Smart Solutions. Trailing-slash
+# forms match the canonical URL style used by every generated page.
+/products/doors/folding /products/doors/smart-solutions/ 301
+/products/doors/folding/ /products/doors/smart-solutions/ 301
+/ar/products/doors/folding /ar/products/doors/smart-solutions/ 301
+/ar/products/doors/folding/ /ar/products/doors/smart-solutions/ 301

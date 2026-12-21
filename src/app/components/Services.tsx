@@ -5,8 +5,8 @@ import {
   Armchair,
   Settings2,
 } from "lucide-react";
-import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
+import { LocalizedLink } from "../locale";
 
 const productDefs = [
   {
@@ -71,7 +71,7 @@ export function Services() {
           {productDefs.map((product, index) => {
             const features = t(`services.products.${product.key}.features`, { returnObjects: true }) as string[];
             return (
-              <Link
+              <LocalizedLink
                 key={index}
                 to={product.to}
                 className="group bg-gradient-to-br from-[#2D1F1A] to-[#1A120F] rounded-3xl p-10 hover:shadow-2xl hover:shadow-[#C4A57B]/10 transition-all duration-500 border border-[#C4A57B]/15 hover:border-[#C4A57B]/30 hover:-translate-y-2 block"
@@ -105,7 +105,7 @@ export function Services() {
                     </li>
                   ))}
                 </ul>
-              </Link>
+              </LocalizedLink>
             );
           })}
         </div>
@@ -125,14 +125,14 @@ export function Services() {
             <p className="text-[#8B7355] text-lg mb-8 max-w-2xl mx-auto">
               {t('services.cta_sub')}
             </p>
-            <a
-              href="#contact"
+            <LocalizedLink
+              to="/#contact"
               className="inline-flex items-center gap-3 bg-[#C4A57B] text-[#0A0806] px-9 py-5 rounded-full hover:bg-[#D4C5B0] transition-all shadow-2xl shadow-[#C4A57B]/20 duration-300"
             >
               <span className="text-lg font-medium">
                 {t('services.cta_btn')}
               </span>
-            </a>
+            </LocalizedLink>
           </div>
         </div>
       </div>

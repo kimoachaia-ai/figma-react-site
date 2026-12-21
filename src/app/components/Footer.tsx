@@ -1,7 +1,15 @@
 import { Facebook, MapPin, Instagram, Phone } from 'lucide-react';
-import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { SmartImage } from './SmartImage';
+import { LocalizedLink } from '../locale';
+
+const productLinks = [
+  { labelKey: "nav.doors", to: "/products/doors" },
+  { labelKey: "nav.flooring", to: "/products/flooring" },
+  { labelKey: "nav.lumber", to: "/products/lumber-veneer" },
+  { labelKey: "nav.furniture", to: "/products/furniture" },
+  { labelKey: "nav.custom", to: "/products/custom" },
+];
 
 export function Footer() {
   const { t } = useTranslation();
@@ -37,6 +45,7 @@ export function Footer() {
                 href="https://www.facebook.com/AchaiaWood"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Achaia Wood on Facebook"
                 className="size-11 bg-[#2D1F1A] rounded-full flex items-center justify-center hover:bg-[#C4A57B] transition-all duration-300 hover:scale-110 border border-[#C4A57B]/20"
               >
                 <Facebook className="size-5 text-[#C4A57B] hover:text-[#0A0806]" />
@@ -45,6 +54,7 @@ export function Footer() {
                 href="https://www.instagram.com/achaiawood/"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Achaia Wood on Instagram"
                 className="size-11 bg-[#2D1F1A] rounded-full flex items-center justify-center hover:bg-[#C4A57B] transition-all duration-300 hover:scale-110 border border-[#C4A57B]/20"
               >
                 <Instagram className="size-5 text-[#C4A57B] hover:text-[#0A0806]" />
@@ -53,6 +63,7 @@ export function Footer() {
                 href="https://maps.app.goo.gl/uQvk5nmmGU2pHfNb8"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Achaia Wood location on Google Maps"
                 className="size-11 bg-[#2D1F1A] rounded-full flex items-center justify-center hover:bg-[#C4A57B] transition-all duration-300 hover:scale-110 border border-[#C4A57B]/20"
               >
                 <MapPin className="size-5 text-[#C4A57B] hover:text-[#0A0806]" />
@@ -66,10 +77,26 @@ export function Footer() {
               {t('footer.quick_links')}
             </h4>
             <ul className="space-y-3 text-[#8B7355]">
-              <li><a href="#home" className="hover:text-[#C4A57B] transition-colors inline-block hover:translate-x-1 duration-300">{t('nav.home')}</a></li>
-              <li><a href="#about" className="hover:text-[#C4A57B] transition-colors inline-block hover:translate-x-1 duration-300">{t('nav.about')}</a></li>
-              <li><a href="#services" className="hover:text-[#C4A57B] transition-colors inline-block hover:translate-x-1 duration-300">{t('nav.products')}</a></li>
-              <li><a href="#contact" className="hover:text-[#C4A57B] transition-colors inline-block hover:translate-x-1 duration-300">{t('nav.contact')}</a></li>
+              <li>
+                <LocalizedLink to="/" className="hover:text-[#C4A57B] transition-colors inline-block hover:translate-x-1 rtl:hover:-translate-x-1 duration-300">
+                  {t('nav.home')}
+                </LocalizedLink>
+              </li>
+              <li>
+                <LocalizedLink to="/#about" className="hover:text-[#C4A57B] transition-colors inline-block hover:translate-x-1 rtl:hover:-translate-x-1 duration-300">
+                  {t('nav.about')}
+                </LocalizedLink>
+              </li>
+              <li>
+                <LocalizedLink to="/#services" className="hover:text-[#C4A57B] transition-colors inline-block hover:translate-x-1 rtl:hover:-translate-x-1 duration-300">
+                  {t('nav.products')}
+                </LocalizedLink>
+              </li>
+              <li>
+                <LocalizedLink to="/contact" className="hover:text-[#C4A57B] transition-colors inline-block hover:translate-x-1 rtl:hover:-translate-x-1 duration-300">
+                  {t('nav.contact')}
+                </LocalizedLink>
+              </li>
             </ul>
           </div>
 
@@ -79,17 +106,11 @@ export function Footer() {
               {t('footer.products_label')}
             </h4>
             <ul className="space-y-3 text-[#8B7355]">
-              {[
-                { labelKey: "nav.doors", to: "/products/doors" },
-                { labelKey: "nav.flooring", to: "/products/flooring" },
-                { labelKey: "nav.lumber", to: "/products/lumber-veneer" },
-                { labelKey: "nav.furniture", to: "/products/furniture" },
-                { labelKey: "nav.custom", to: "/products/custom" },
-              ].map(({ labelKey, to }) => (
+              {productLinks.map(({ labelKey, to }) => (
                 <li key={to}>
-                  <Link to={to} className="hover:text-[#C4A57B] transition-colors inline-block hover:translate-x-1 duration-300">
+                  <LocalizedLink to={to} className="hover:text-[#C4A57B] transition-colors inline-block hover:translate-x-1 rtl:hover:-translate-x-1 duration-300">
                     {t(labelKey)}
-                  </Link>
+                  </LocalizedLink>
                 </li>
               ))}
             </ul>
@@ -103,7 +124,7 @@ export function Footer() {
             <ul className="space-y-4 text-[#8B7355]">
               <li className="flex items-start gap-3">
                 <Phone className="size-5 mt-0.5 flex-shrink-0 text-[#C4A57B]" />
-                <div className="select-all cursor-text">
+                <div className="select-all cursor-text" dir="ltr">
                   +20 1271242220<br />+20 1271242221
                 </div>
               </li>
@@ -142,9 +163,9 @@ export function Footer() {
               © {new Date().getFullYear()} {t('footer.company')}. {t('footer.rights')} Est. 1950 — Egypt.
             </p>
             <div className="flex gap-8">
-              <a href="https://www.achaiawood.com" target="_blank" rel="noopener noreferrer" className="hover:text-[#C4A57B] transition-colors">
+              <LocalizedLink to="/" className="hover:text-[#C4A57B] transition-colors">
                 achaiawood.com
-              </a>
+              </LocalizedLink>
             </div>
           </div>
         </div>

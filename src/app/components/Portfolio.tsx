@@ -1,8 +1,8 @@
 import { SmartImage } from "./SmartImage";
 import type { ImageId } from "../../assets/images";
 import { ArrowUpRight } from "lucide-react";
-import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
+import { LocalizedLink } from "../locale";
 
 function CardOverlay({ category, title }: { category: string; title: string }) {
   const { t } = useTranslation();
@@ -87,7 +87,7 @@ export function Portfolio() {
         </div>
 
         {/* Featured card — full width */}
-        <Link
+        <LocalizedLink
           to={featuredItem.to}
           className="group relative rounded-3xl overflow-hidden shadow-2xl hover:shadow-[#C4A57B]/20 transition-all duration-500 border border-[#C4A57B]/10 block mb-8"
         >
@@ -99,12 +99,12 @@ export function Portfolio() {
             sizes="(min-width: 1280px) 1216px, 100vw"
           />
           <CardOverlay category={featuredItem.category} title={featuredItem.title} />
-        </Link>
+        </LocalizedLink>
 
         {/* 3-column grid below */}
         <div className="grid md:grid-cols-3 gap-8">
           {gridItems.map((item) => (
-            <Link
+            <LocalizedLink
               key={item.to}
               to={item.to}
               className="group relative rounded-3xl overflow-hidden shadow-2xl hover:shadow-[#C4A57B]/20 transition-all duration-500 border border-[#C4A57B]/10"
@@ -117,7 +117,7 @@ export function Portfolio() {
                 sizes="(min-width: 768px) 33vw, 100vw"
               />
               <CardOverlay category={item.category} title={item.title} />
-            </Link>
+            </LocalizedLink>
           ))}
         </div>
 
@@ -126,13 +126,13 @@ export function Portfolio() {
           <p className="text-[#8B7355] mb-6 text-lg">
             {t('portfolio.cta_text')}
           </p>
-          <a
-            href="#contact"
+          <LocalizedLink
+            to="/#contact"
             className="inline-flex items-center gap-3 bg-[#C4A57B] text-[#0A0806] px-9 py-5 rounded-full hover:bg-[#D4C5B0] transition-all shadow-2xl shadow-[#C4A57B]/10 hover:shadow-[#C4A57B]/20 hover:-translate-y-1 duration-300"
           >
             <span className="text-lg font-medium">{t('portfolio.cta_btn')}</span>
             <ArrowUpRight className="size-5" />
-          </a>
+          </LocalizedLink>
         </div>
       </div>
     </section>

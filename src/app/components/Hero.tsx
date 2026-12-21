@@ -1,7 +1,7 @@
 import { ArrowRight, Calendar, Shield } from "lucide-react";
-import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
 import { SmartImage } from "./SmartImage";
+import { LocalizedLink } from "../locale";
 
 export function Hero() {
   const { t } = useTranslation();
@@ -54,15 +54,15 @@ export function Hero() {
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap gap-5 pt-4">
-              <Link
+              <LocalizedLink
                 to="/contact"
                 className="group inline-flex items-center gap-3 bg-[#C4A57B] text-[#0A0806] px-9 py-5 rounded-full hover:bg-[#D4C5B0] transition-all shadow-2xl shadow-[#C4A57B]/10 hover:shadow-[#C4A57B]/20 hover:-translate-y-1 duration-300"
               >
                 <span className="text-lg font-medium">
                   {t('hero.cta_quote')}
                 </span>
-                <ArrowRight className="size-5 group-hover:translate-x-1 transition-transform" />
-              </Link>
+                <ArrowRight className="size-5 group-hover:translate-x-1 rtl:rotate-180 transition-transform" />
+              </LocalizedLink>
               <button
                 onClick={() => document.getElementById("services")?.scrollIntoView({ behavior: "smooth" })}
                 className="inline-flex items-center gap-3 bg-[#2D1F1A] text-[#C4A57B] px-9 py-5 rounded-full hover:bg-[#3E2723] transition-all border border-[#C4A57B]/30 duration-300"

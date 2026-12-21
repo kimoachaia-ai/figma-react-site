@@ -1,38 +1,38 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Primary SEO -->
-    <title>Achaia Wood | Egyptian Wood Trading &amp; Manufacturing Since 1950</title>
-    <meta name="description" content="Antoine Youssef Achaia Sons — Egypt's trusted wood trading and manufacturing company since 1950. Supplying premium doors, laminate flooring, lumber, veneer, and bespoke furniture across Egypt." />
-    <meta name="keywords" content="wood trading Egypt, wooden doors Egypt, laminate flooring Egypt, flush doors, skin doors, lacquer doors, steel doors, PVC doors, sliding doors, lumber veneer Egypt, custom furniture Egypt, Achaia Wood, أبواب خشب مصر, أرضيات خشب, شركة أشعيا وود" />
+    <!--
+      Per-route SEO (title, description, canonical, hreflang, Open Graph, JSON-LD).
+      The defaults below describe the English home page; scripts/prerender.mjs
+      replaces this block for every prerendered EN/AR page, and SeoManager keeps
+      it in sync during client-side navigation.
+    -->
+    <!--seo:start-->
+    <title>Achaia Wood | Doors, Flooring &amp; Wood Supply in Egypt</title>
+    <meta name="description" content="Egypt's trusted wood trading and manufacturing company since 1950. Premium doors, laminate flooring, lumber, veneer and custom furniture for homes and projects." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://achaiawood.com/" />
-
-    <!-- Language alternates -->
     <link rel="alternate" hreflang="en" href="https://achaiawood.com/" />
-    <link rel="alternate" hreflang="ar" href="https://achaiawood.com/" />
+    <link rel="alternate" hreflang="ar" href="https://achaiawood.com/ar/" />
     <link rel="alternate" hreflang="x-default" href="https://achaiawood.com/" />
-
-    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://achaiawood.com/" />
     <meta property="og:site_name" content="Achaia Wood" />
-    <meta property="og:title" content="Achaia Wood | Egyptian Wood Trading &amp; Manufacturing Since 1950" />
-    <meta property="og:description" content="Premium wooden doors, laminate flooring, lumber &amp; veneer, and bespoke furniture. Trusted Egyptian manufacturer since 1950." />
+    <meta property="og:url" content="https://achaiawood.com/" />
+    <meta property="og:title" content="Achaia Wood | Doors, Flooring &amp; Wood Supply in Egypt" />
+    <meta property="og:description" content="Egypt's trusted wood trading and manufacturing company since 1950. Premium doors, laminate flooring, lumber, veneer and custom furniture for homes and projects." />
     <meta property="og:image" content="https://achaiawood.com/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="ar_EG" />
-
-    <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Achaia Wood | Egyptian Wood Trading &amp; Manufacturing Since 1950" />
-    <meta name="twitter:description" content="Premium wooden doors, laminate flooring, lumber &amp; veneer, and bespoke furniture. Trusted Egyptian manufacturer since 1950." />
+    <meta name="twitter:title" content="Achaia Wood | Doors, Flooring &amp; Wood Supply in Egypt" />
+    <meta name="twitter:description" content="Egypt's trusted wood trading and manufacturing company since 1950. Premium doors, laminate flooring, lumber, veneer and custom furniture for homes and projects." />
     <meta name="twitter:image" content="https://achaiawood.com/og-image.jpg" />
+    <!--seo:end-->
 
     <!-- Favicon -->
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -40,9 +40,11 @@
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <!-- Self-hosted fonts: preload the two faces used by above-the-fold Latin text -->
+    <!-- Self-hosted fonts: preload the faces used by above-the-fold text (swapped per language at prerender) -->
+    <!--fonts:start-->
     <link rel="preload" href="/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/cormorant-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <!--fonts:end-->
 
     <!-- Critical boot styles: paint the brand background immediately, before JS/CSS loads -->
     <style>
@@ -93,63 +95,70 @@
       }
     </style>
 
-    <!-- Structured Data: LocalBusiness -->
+    <!-- Structured Data: Organization / LocalBusiness + WebSite -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "LocalBusiness",
-      "@id": "https://achaiawood.com/#business",
-      "name": "Antoine Youssef Achaia Sons",
-      "alternateName": ["Achaia Wood", "أشعيا للأخشاب", "أولاد أنطوان يوسف أشعيا "],
-      "description": "Egyptian wood trading and manufacturing company established in 1950. Supplier of premium wooden doors, laminate flooring, lumber, veneer, and bespoke furniture.",
-      "url": "https://achaiawood.com",
-      "email": "info@achaiawood.com",
-      "foundingDate": "1950",
-      "areaServed": {
-        "@type": "Country",
-        "name": "Egypt"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "EG"
-      },
-      "hasOfferCatalog": {
-        "@type": "OfferCatalog",
-        "name": "Wood Products",
-        "itemListElement": [
-          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Flush Doors" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Skin Doors" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Lacquer Doors" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Steel Doors" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "PVC Doors" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Smart Solutions Doors" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Laminate Flooring" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Lumber and Veneer" } },
-          { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Custom Furniture" } }
-        ]
-      },
-      "sameAs": []
-    }
-    </script>
-
-    <!-- GitHub Pages SPA routing: restores path from 404.html redirect -->
-    <script>
-      (function(l) {
-        if (l.search[1] === '/') {
-          var decoded = l.search.slice(1).split('&').map(function(s) {
-            return s.replace(/~and~/g, '&');
-          });
-          window.history.replaceState(null, null,
-            l.pathname.slice(0, -1) + decoded[0] +
-            (decoded[1] ? '?' + decoded[1] : '') +
-            (decoded[2] ? '#' + decoded[2] : '')
-          );
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://achaiawood.com/#website",
+          "url": "https://achaiawood.com/",
+          "name": "Achaia Wood",
+          "alternateName": ["Antoine Youssef Achaia Sons", "أشعيا وود", "أولاد أنطوان يوسف أشعيا"],
+          "inLanguage": ["en", "ar"],
+          "publisher": { "@id": "https://achaiawood.com/#business" }
+        },
+        {
+          "@type": "LocalBusiness",
+          "@id": "https://achaiawood.com/#business",
+          "name": "Antoine Youssef Achaia Sons",
+          "alternateName": ["Achaia Wood", "أشعيا وود", "أولاد أنطوان يوسف أشعيا"],
+          "description": "Egyptian wood trading and manufacturing company established in 1950. Supplier of premium wooden doors, laminate flooring, lumber, veneer, and bespoke furniture.",
+          "url": "https://achaiawood.com/",
+          "logo": "https://achaiawood.com/favicon-192x192.png",
+          "image": "https://achaiawood.com/og-image.jpg",
+          "email": "info@achaiawood.com",
+          "telephone": "+20-1271242220",
+          "foundingDate": "1950",
+          "priceRange": "$$",
+          "currenciesAccepted": "EGP",
+          "areaServed": {
+            "@type": "Country",
+            "name": "Egypt"
+          },
+          "address": {
+            "@type": "PostalAddress",
+            "addressCountry": "EG"
+          },
+          "hasMap": "https://maps.app.goo.gl/uQvk5nmmGU2pHfNb8",
+          "sameAs": [
+            "https://www.facebook.com/AchaiaWood",
+            "https://www.instagram.com/achaiawood/"
+          ],
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Wood Products",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Flush Doors" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Skin Doors" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Lacquer Doors" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Turkish Steel Doors" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "PVC Doors" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Smart Solutions Doors" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Laminate Flooring" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Lumber and Veneer" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Custom Furniture" } },
+              { "@type": "Offer", "itemOffered": { "@type": "Product", "name": "Custom Wood Manufacturing" } }
+            ]
+          }
         }
-      }(window.location));
+      ]
+    }
     </script>
   </head>
   <body>
-    <div id="root">
+    <div id="root"><!--app:start-->
       <!-- Static boot shell: replaced by React on mount; paints instantly with zero requests -->
       <div class="boot-shell" role="status" aria-label="Loading Achaia Wood">
         <div class="boot-header">
@@ -173,7 +182,7 @@
           </div>
         </div>
       </div>
-    </div>
+    <!--app:end--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

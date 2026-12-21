@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { Link, useNavigate } from "react-router";
+import { LocalizedLink, useLocalizedNavigate } from "../locale";
 import { ArrowLeft, ArrowRight, MessageCircle, ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -290,13 +290,13 @@ function ProductCard({ product, contactCategory }: { product: ProductItem; conta
 
         {/* Enquire button */}
         <div className="mt-auto">
-          <Link
+          <LocalizedLink
             to={`/contact?${new URLSearchParams({ category: contactCategory, product: `${product.name} — ${activeVariant.color}` }).toString()}`}
             className="flex items-center justify-center gap-2 w-full bg-[#C4A57B]/10 hover:bg-[#C4A57B] text-[#C4A57B] hover:text-[#0A0806] border border-[#C4A57B]/30 hover:border-[#C4A57B] px-5 py-3 rounded-xl transition-all duration-300 text-sm font-medium"
           >
             <MessageCircle className="size-4" />
             {t('common.enquire_product')}
-          </Link>
+          </LocalizedLink>
         </div>
       </div>
     </div>
@@ -316,13 +316,10 @@ export function ProductCatalogPage({
 }: ProductCatalogPageProps) {
   const { t } = useTranslation();
   const [activeFilter, setActiveFilter] = useState("All");
-  const navigate = useNavigate();
+  const navigate = useLocalizedNavigate();
 
   const goToProducts = () => {
-    navigate("/");
-    setTimeout(() => {
-      document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
-    }, 100);
+    navigate("/#services");
   };
 
   const visibleProducts =
@@ -421,13 +418,13 @@ export function ProductCatalogPage({
           <p className="text-[#8B7355] mb-8 max-w-xl mx-auto">
             {t('common.catalog_cta_sub')}
           </p>
-          <Link
+          <LocalizedLink
             to="/contact"
             className="inline-flex items-center gap-3 bg-[#C4A57B] text-[#0A0806] px-9 py-4 rounded-full hover:bg-[#D4C5B0] transition-all shadow-xl shadow-[#C4A57B]/20 duration-300 font-medium"
           >
             <ArrowRight className="size-4" />
             {t('common.contact_us')}
-          </Link>
+          </LocalizedLink>
         </div>
       </section>
     </div>

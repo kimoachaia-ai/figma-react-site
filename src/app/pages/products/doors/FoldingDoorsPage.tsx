@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { LocalizedLink } from "../../../locale";
 import { ChevronLeft, ArrowRight, Shuffle, Ruler, Palette, Layers } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -28,13 +28,13 @@ export function FoldingDoorsPage() {
       {/* Back */}
       <div className="px-6 lg:px-12 pt-10">
         <div className="max-w-7xl mx-auto">
-          <Link
+          <LocalizedLink
             to="/products/doors"
             className="inline-flex items-center gap-2 text-[#8B7355] hover:text-[#C4A57B] transition-colors text-sm"
           >
             <ChevronLeft className="size-4" />
             {t('common.back_doors')}
-          </Link>
+          </LocalizedLink>
         </div>
       </div>
 
@@ -124,13 +124,13 @@ export function FoldingDoorsPage() {
           <p className="text-[#8B7355] text-lg mb-10 leading-relaxed">
             {t('folding_doors.cta_sub')}
           </p>
-          <Link
+          <LocalizedLink
             to="/contact"
             className="inline-flex items-center gap-3 bg-[#C4A57B] text-[#0A0806] px-10 py-5 rounded-full hover:bg-[#D4C5B0] transition-all shadow-xl shadow-[#C4A57B]/20 duration-300 font-medium text-lg"
           >
             {t('folding_doors.cta_btn')}
             <ArrowRight className="size-5" />
-          </Link>
+          </LocalizedLink>
         </div>
       </section>
     </div>

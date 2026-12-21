@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { LocalizedLink } from "../../../locale";
 import { ChevronLeft, ArrowRight, Shuffle, Ruler, Palette, Layers, MessageCircle, ZoomIn } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ImageLightbox } from "../../../components/ImageLightbox";
@@ -47,13 +47,13 @@ export function SmartSolutionsPage() {
       {/* Back */}
       <div className="px-6 lg:px-12 pt-10">
         <div className="max-w-7xl mx-auto">
-          <Link
+          <LocalizedLink
             to="/products/doors"
             className="inline-flex items-center gap-2 text-[#8B7355] hover:text-[#C4A57B] transition-colors text-sm"
           >
             <ChevronLeft className="size-4" />
             {t('common.back_doors')}
-          </Link>
+          </LocalizedLink>
         </div>
       </div>
 
@@ -89,7 +89,7 @@ export function SmartSolutionsPage() {
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-3">
                 {systemTypeValues.map((val, i) => (
-                  <Link
+                  <LocalizedLink
                     key={val}
                     to={`/contact?${new URLSearchParams({ category: "Doors", doorType: "Smart Solutions", product: val }).toString()}`}
                     className="group relative flex flex-col bg-gradient-to-br from-[#261810] to-[#160E0A] rounded-2xl border border-[#C4A57B]/22 hover:border-[#C4A57B]/60 overflow-hidden hover:-translate-y-1 transition-all duration-300 hover:shadow-xl hover:shadow-[#C4A57B]/10"
@@ -110,10 +110,10 @@ export function SmartSolutionsPage() {
                         <ArrowRight className="size-3 text-[#8B7355]/50 group-hover:text-[#C4A57B] group-hover:translate-x-0.5 transition-all duration-200" />
                       </div>
                     </div>
-                  </Link>
+                  </LocalizedLink>
                 ))}
               </div>
-              <Link
+              <LocalizedLink
                 to="/contact?category=Doors&doorType=Smart+Solutions"
                 className="group flex items-center justify-between bg-[#1A120F] rounded-2xl px-6 py-4 border border-dashed border-[#C4A57B]/25 hover:border-[#C4A57B]/50 hover:bg-[#C4A57B]/5 transition-all duration-200"
               >
@@ -124,7 +124,7 @@ export function SmartSolutionsPage() {
                   <span className="text-sm text-[#8B7355] group-hover:text-[#C4A57B] transition-colors duration-200">{t('common.enquire_all_smart')}</span>
                 </div>
                 <ArrowRight className="size-4 text-[#8B7355]/40 group-hover:text-[#C4A57B] group-hover:translate-x-0.5 transition-all duration-200" />
-              </Link>
+              </LocalizedLink>
             </div>
           </div>
 
@@ -245,13 +245,13 @@ export function SmartSolutionsPage() {
           <p className="text-[#8B7355] text-lg mb-10 leading-relaxed">
             {t('smartSolutions.cta_sub')}
           </p>
-          <Link
+          <LocalizedLink
             to="/contact?category=Doors&doorType=Smart+Solutions"
             className="inline-flex items-center gap-3 bg-[#C4A57B] text-[#0A0806] px-10 py-5 rounded-full hover:bg-[#D4C5B0] transition-all shadow-xl shadow-[#C4A57B]/20 duration-300 font-medium text-lg"
           >
             {t('common.get_quote')}
             <ArrowRight className="size-5" />
-          </Link>
+          </LocalizedLink>
         </div>
       </section>
 

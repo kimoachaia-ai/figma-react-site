@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router";
+import { LocalizedLink, useLocalizedNavigate } from "../../locale";
 import { ArrowLeft, ArrowRight, DoorOpen, Shield, Shuffle, Layers, Paintbrush, Droplets } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -56,13 +56,10 @@ const doorTypeDefs = [
 
 export function DoorsPage() {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useLocalizedNavigate();
 
   const goToProducts = () => {
-    navigate("/");
-    setTimeout(() => {
-      document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
-    }, 100);
+    navigate("/#services");
   };
 
   return (
@@ -96,7 +93,7 @@ export function DoorsPage() {
         <div className="max-w-7xl mx-auto">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {doorTypeDefs.map((d) => (
-              <Link
+              <LocalizedLink
                 key={d.to}
                 to={d.to}
                 className={`group relative flex flex-col p-8 rounded-3xl border transition-all duration-400 hover:-translate-y-1 hover:shadow-2xl ${
@@ -133,7 +130,7 @@ export function DoorsPage() {
                   <span>{t('doors.browse_collection')}</span>
                   <ArrowRight className="size-4" />
                 </div>
-              </Link>
+              </LocalizedLink>
             ))}
           </div>
         </div>

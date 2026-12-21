@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { Link } from "react-router";
+import { LocalizedLink } from "../../../locale";
 import { ChevronLeft, ChevronRight, MessageCircle, X, ZoomIn } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { SmartImage } from "../../../components/SmartImage";
@@ -288,13 +288,13 @@ export function DoorCard({ product, doorType }: { product: DoorProduct; doorType
           )}
 
           <div className={product.veneerOptions ? "pt-1" : "mt-auto pt-1"}>
-            <Link
+            <LocalizedLink
               to={enquireUrl}
               className="flex items-center justify-center gap-2 w-full bg-[#C4A57B]/10 hover:bg-[#C4A57B] text-[#C4A57B] hover:text-[#0A0806] border border-[#C4A57B]/30 hover:border-[#C4A57B] px-5 py-3 rounded-xl transition-all duration-300 text-sm font-medium"
             >
               <MessageCircle className="size-4" />
               {t('common.enquire_product')}
-            </Link>
+            </LocalizedLink>
           </div>
         </div>
       </div>
@@ -362,10 +362,10 @@ export function DoorPageShell({ title, subtitle, description, icon: Icon, doorTy
     <div className="min-h-screen bg-[#0A0806]">
       <section className="py-20 px-6 lg:px-12 bg-gradient-to-b from-[#1A120F] to-[#0A0806]">
         <div className="max-w-7xl mx-auto">
-          <Link to="/products/doors" className="inline-flex items-center gap-2 text-[#8B7355] hover:text-[#C4A57B] transition-colors text-sm mb-10">
+          <LocalizedLink to="/products/doors" className="inline-flex items-center gap-2 text-[#8B7355] hover:text-[#C4A57B] transition-colors text-sm mb-10">
             <ChevronLeft className="size-4" />
             {t('common.back_doors')}
-          </Link>
+          </LocalizedLink>
           <div className="flex items-start gap-6">
             <div className="inline-flex items-center justify-center size-16 bg-[#C4A57B]/10 rounded-2xl border border-[#C4A57B]/20 flex-shrink-0 mt-1">
               <Icon className="size-8 text-[#C4A57B]" />
@@ -393,12 +393,12 @@ export function DoorPageShell({ title, subtitle, description, icon: Icon, doorTy
           <p className="text-[#8B7355] mb-8 max-w-xl mx-auto">
             {t('doors.shell_cta_sub')}
           </p>
-          <Link
+          <LocalizedLink
             to={`/contact?category=Doors${doorType ? `&doorType=${encodeURIComponent(doorType)}` : ""}`}
             className="inline-flex items-center gap-3 bg-[#C4A57B] text-[#0A0806] px-9 py-4 rounded-full hover:bg-[#D4C5B0] transition-all shadow-xl shadow-[#C4A57B]/20 duration-300 font-medium"
           >
             {t('common.contact_us')}
-          </Link>
+          </LocalizedLink>
         </div>
       </section>
     </div>

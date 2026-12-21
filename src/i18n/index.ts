@@ -3,12 +3,13 @@ import { initReactI18next } from 'react-i18next';
 import en from './locales/en.json';
 import ar from './locales/ar.json';
 
-const savedLang = typeof localStorage !== 'undefined' ? localStorage.getItem('lang') : null;
-
+// The active language is derived from the URL (/ = English, /ar = Arabic)
+// by the client/server entries and synced during navigation in Root.
 i18n.use(initReactI18next).init({
   resources: { en: { translation: en }, ar: { translation: ar } },
-  lng: savedLang || 'en',
+  lng: 'en',
   fallbackLng: 'en',
+  supportedLngs: ['en', 'ar'],
   interpolation: { escapeValue: false },
   initImmediate: false,
   react: { useSuspense: false },

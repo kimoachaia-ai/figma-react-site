@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router";
+import { LocalizedLink, useLocalizedNavigate } from "../locale";
 import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -29,13 +29,10 @@ export function ProductPage({
   featureEnquiries = false,
 }: ProductPageProps) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
+  const navigate = useLocalizedNavigate();
 
   const goToProducts = () => {
-    navigate("/");
-    setTimeout(() => {
-      document.getElementById("services")?.scrollIntoView({ behavior: "smooth" });
-    }, 100);
+    navigate("/#services");
   };
 
   return (
@@ -73,13 +70,13 @@ export function ProductPage({
               <p className="text-[#8B7355] text-lg leading-relaxed mb-10">
                 {description}
               </p>
-              <Link
+              <LocalizedLink
                 to={`/contact?${new URLSearchParams({ category: contactCategory }).toString()}`}
                 className="inline-flex items-center gap-3 bg-[#C4A57B] text-[#0A0806] px-8 py-4 rounded-full hover:bg-[#D4C5B0] transition-all shadow-xl shadow-[#C4A57B]/20 hover:-translate-y-0.5 duration-300 font-medium"
               >
                 <span>{t('common.request_quote')}</span>
                 <ArrowRight className="size-4" />
-              </Link>
+              </LocalizedLink>
             </div>
 
             <SmartImage
@@ -107,7 +104,7 @@ export function ProductPage({
               <div className="space-y-3">
                 <div className="grid grid-cols-2 gap-3">
                   {features.map((f, i) => (
-                    <Link
+                    <LocalizedLink
                       key={i}
                       to={`/contact?${new URLSearchParams({ category: contactCategory, subType: f }).toString()}`}
                       className="group relative flex flex-col bg-gradient-to-br from-[#261810] to-[#160E0A] rounded-2xl border border-[#C4A57B]/22 hover:border-[#C4A57B]/60 overflow-hidden hover:-translate-y-1 transition-all duration-300 hover:shadow-xl hover:shadow-[#C4A57B]/10"
@@ -128,10 +125,10 @@ export function ProductPage({
                           <ArrowRight className="size-3 text-[#8B7355]/50 group-hover:text-[#C4A57B] group-hover:translate-x-0.5 transition-all duration-200" />
                         </div>
                       </div>
-                    </Link>
+                    </LocalizedLink>
                   ))}
                 </div>
-                <Link
+                <LocalizedLink
                   to={`/contact?${new URLSearchParams({ category: contactCategory, subType: "All" }).toString()}`}
                   className="group flex items-center justify-between bg-[#1A120F] rounded-2xl px-6 py-4 border border-dashed border-[#C4A57B]/25 hover:border-[#C4A57B]/50 hover:bg-[#C4A57B]/5 transition-all duration-200"
                 >
@@ -142,7 +139,7 @@ export function ProductPage({
                     <span className="text-sm text-[#8B7355] group-hover:text-[#C4A57B] transition-colors duration-200">{t('common.enquire_all')}</span>
                   </div>
                   <ArrowRight className="size-4 text-[#8B7355]/40 group-hover:text-[#C4A57B] group-hover:translate-x-0.5 transition-all duration-200" />
-                </Link>
+                </LocalizedLink>
               </div>
             ) : (
               <ul className="space-y-4">
@@ -181,12 +178,12 @@ export function ProductPage({
           <p className="text-[#8B7355] text-lg mb-8 max-w-xl mx-auto">
             {t('common.custom_cta_sub')}
           </p>
-          <Link
+          <LocalizedLink
             to="/contact"
             className="inline-flex items-center gap-3 bg-[#C4A57B] text-[#0A0806] px-9 py-5 rounded-full hover:bg-[#D4C5B0] transition-all shadow-2xl shadow-[#C4A57B]/20 duration-300 font-medium text-lg"
           >
             {t('common.get_free_quote')}
-          </Link>
+          </LocalizedLink>
         </div>
       </section>
     </div>
