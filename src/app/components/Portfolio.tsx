@@ -94,9 +94,9 @@ export function Portfolio() {
           <SmartImage
             id={featuredItem.image}
             alt={featuredItem.title}
-            wrapperClassName="w-full h-[360px]"
+            wrapperClassName="w-full h-[400px]"
             className="transition-transform duration-700 group-hover:scale-105"
-            sizes="(min-width: 1024px) 800px, 100vw"
+            sizes="(min-width: 1400px) 1200px, (min-width: 1024px) 800px, 100vw"
           />
           <CardOverlay category={featuredItem.category} title={featuredItem.title} />
         </LocalizedLink>
