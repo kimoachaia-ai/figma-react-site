@@ -14,7 +14,7 @@ function CardOverlay({ category, title }: { category: string; title: string }) {
 export function Portfolio() {
   const { t } = useTranslation();
 
-  const items: { title: string; category: string; to: string; image: ImageId }[] = [
+  const items = [
     {
       title: t('portfolio.item1_title'),
       category: t('portfolio.item1_category'),
@@ -30,20 +30,8 @@ export function Portfolio() {
     {
       title: t('portfolio.item3_title'),
       category: t('portfolio.item3_category'),
-      to: "/products/furniture",
-      image: "home/hero-kitchen",
-    },
-    {
-      title: t('portfolio.item4_title'),
-      category: t('portfolio.item4_category'),
       to: "/products/lumber-veneer",
       image: "home/veneer-sheets",
-    },
-    {
-      title: t('portfolio.item5_title'),
-      category: t('portfolio.item5_category'),
-      to: "/products/skin",
-      image: "home/hero-kitchen",
     },
   ];
 
@@ -53,24 +41,22 @@ export function Portfolio() {
       className="py-32 px-6 lg:px-12 bg-gradient-to-b from-[#0A0806] to-[#1A120F] relative"
     >
       <div className="max-w-7xl mx-auto relative">
-        {/* 5-image grid layout */}
-        <div className="grid md:grid-cols-5 gap-4">
+        {/* 3-column grid below */}
+        <div className="grid md:grid-cols-3 gap-8">
           {items.map((item) => (
             <LocalizedLink
               key={item.to}
               to={item.to}
-              className="group relative rounded-xl overflow-hidden hover:shadow-[#C4A57B]/20 transition-all duration-500 border border-[#C4A57B]/10"
+              className="group relative rounded-3xl overflow-hidden shadow-2xl hover:shadow-[#C4A57B]/20 transition-all duration-500 border border-[#C4A57B]/10"
             >
               <SmartImage
                 id={item.image}
                 alt={item.title}
-                wrapperClassName="w-full h-[280px] object-cover transition-transform duration-700 group-hover:scale-105"
-                sizes="(min-width: 1400px) 1200px, (min-width: 1024px) 800px, 100vw"
+                wrapperClassName="w-full h-[380px]"
+                className="transition-transform duration-700 group-hover:scale-110"
+                sizes="(min-width: 768px) 33vw, 100vw"
               />
               <CardOverlay category={item.category} title={item.title} />
-              <div className="absolute top-6 right-6 bg-[#1A120F]/90 backdrop-blur-sm text-[#C4A57B] text-xs px-4 py-2 rounded-full shadow-lg border border-[#C4A57B]/20 opacity-100 group-hover:opacity-0 transition-opacity duration-300">
-                {item.category}
-              </div>
             </LocalizedLink>
           ))}
         </div>
