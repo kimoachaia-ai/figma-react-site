@@ -94,9 +94,9 @@ export function Portfolio() {
           <SmartImage
             id={featuredItem.image}
             alt={featuredItem.title}
-            wrapperClassName="w-full h-[480px]"
+            wrapperClassName="w-full h-[360px]"
             className="transition-transform duration-700 group-hover:scale-105"
-            sizes="(min-width: 1280px) 1216px, 100vw"
+            sizes="(min-width: 1024px) 800px, 100vw"
           />
           <CardOverlay category={featuredItem.category} title={featuredItem.title} />
         </LocalizedLink>
@@ -112,9 +112,9 @@ export function Portfolio() {
               <SmartImage
                 id={item.image}
                 alt={item.title}
-                wrapperClassName="w-full h-[380px]"
+                wrapperClassName="w-full h-[300px]"
                 className="transition-transform duration-700 group-hover:scale-110"
-                sizes="(min-width: 768px) 33vw, 100vw"
+                sizes="(min-width: 640px) 260px, 100vw"
               />
               <CardOverlay category={item.category} title={item.title} />
             </LocalizedLink>
