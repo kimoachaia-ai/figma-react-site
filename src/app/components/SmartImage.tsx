@@ -41,10 +41,11 @@ export interface SmartImageProps {
 /**
  * Manifest-backed responsive image with:
  * - hashed WebP srcset from the local image pipeline
- * - blurred LQIP underlay + branded shimmer while loading
+ * - blurred LQIP underlay that fades out when the real image loads
  * - fade-in on load (disabled for prefers-reduced-motion)
  * - graceful fallback if the file is missing
  * - lazy loading by default
+ * - reliable completion detection even after hydration
  */
 export function SmartImage({
   id,
@@ -70,14 +71,38 @@ export function SmartImage({
     setStatus('loading');
   }
 
+  // Set initial status based on whether the image was already complete at mount.
+  // This fixes hydration/cached-image mismatches where onLoad might not fire immediately.
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img?.complete) {
+      setStatus(img.naturalWidth > 0 ? 'loaded' : 'error');
+    }
+  }, []);
+
+  // Fallback: listen to onLoad/onError to ensure we always know the final status.
   useEffect(() => {
     const img = imgRef.current;
     if (!img) return;
-    // Cached images can finish before the effect runs (or before hydration).
-    if (img.complete) {
-      setStatus(img.naturalWidth > 0 ? 'loaded' : 'error');
-    }
-  }, [id]);
+
+    // If we already set it to loaded, don't override.
+    if (status === 'loaded') return;
+
+    const handleLoad = () => {
+      if (imgRef.current === img) setStatus('loaded');
+    };
+    const handleError = () => {
+      if (imgRef.current === img) setStatus('error');
+    };
+
+    img.addEventListener('load', handleLoad);
+    img.addEventListener('error', handleError);
+
+    return () => {
+      img.removeEventListener('load', handleLoad);
+      img.removeEventListener('error', handleError);
+    };
+  }, [status]);
 
   const aspectRatio =
     aspect === null
@@ -94,12 +119,12 @@ export function SmartImage({
       )}
       style={{ aspectRatio, ...wrapperStyle }}
     >
-      {/* Blurred low-quality placeholder (stays behind the photo so there is never a gap) */}
-      {status !== 'error' && (
+      {/* Blurred low-quality placeholder — only shown while truly loading */}
+      {status === 'loading' && (
         <span
           aria-hidden="true"
           className={cn(
-            'pointer-events-none absolute inset-0 z-0 scale-105 blur-lg',
+            'pointer-events-none absolute inset-0 z-0 scale-105 blur-sm',
             fit === 'contain'
               ? 'bg-contain bg-center bg-no-repeat'
               : 'bg-cover bg-center',
@@ -132,14 +157,6 @@ export function SmartImage({
             className,
           )}
           style={style}
-        />
-      )}
-
-      {/* Branded shimmer while the photo downloads */}
-      {status === 'loading' && (
-        <span
-          aria-hidden="true"
-          className="smart-image-shimmer pointer-events-none absolute inset-0 z-[2] opacity-0"
         />
       )}
 

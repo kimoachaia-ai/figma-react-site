@@ -20,7 +20,7 @@
   overflow: hidden;
 }
 
-.smart-image-shimmer::after,
+/* LQIP blur shimmer for SmartImage loading state only (reduced contrast) */
 .smart-image-shimmer::after {
   content: "";
   position: absolute;
