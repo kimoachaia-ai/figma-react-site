@@ -26,14 +26,14 @@ const CONCURRENCY = 4;
 
 /** Responsive width profiles, chosen by how large each image is displayed in the UI. */
 const PROFILES = {
-  door: { widths: [400, 800, 1200], quality: 72 },
-  flooring: { widths: [400, 800, 1200], quality: 72 },
-  gallery: { widths: [640, 1280, 1920], quality: 72 },
-  hero: { widths: [480, 800, 1200], quality: 74 },
-  'home-wide': { widths: [400, 800], quality: 72 },
-  feature: { widths: [640, 1024, 1400], quality: 72 },
-  lumber: { widths: [640, 1024, 1400], quality: 72 },
-  veneer: { widths: [640, 1024, 1400], quality: 72 },
+  door: { widths: [400, 800, 1200], quality: 80 },
+  flooring: { widths: [400, 800, 1200], quality: 80 },
+  gallery: { widths: [640, 1280, 1920], quality: 80 },
+  hero: { widths: [480, 800, 1200], quality: 82 },
+  'home-wide': { widths: [400, 800], quality: 80 },
+  feature: { widths: [640, 1024, 1400], quality: 80 },
+  lumber: { widths: [640, 1024, 1400], quality: 80 },
+  veneer: { widths: [640, 1024, 1400], quality: 80 },
   avatar: { widths: [64, 128, 320], quality: 78 },
   logo: { widths: [128, 256, 512], quality: 84, alphaQuality: 90, trim: true },
 };
