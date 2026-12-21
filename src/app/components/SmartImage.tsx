@@ -137,7 +137,10 @@ export function SmartImage({
 
       {/* Branded shimmer while the photo downloads */}
       {status === 'loading' && (
-        <span aria-hidden="true" className="smart-image-shimmer pointer-events-none absolute inset-0 z-[2]" />
+        <span
+          aria-hidden="true"
+          className="smart-image-shimmer pointer-events-none absolute inset-0 z-[2] opacity-0"
+        />
       )}
 
       {/* Graceful error state */}

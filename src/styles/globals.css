@@ -2,6 +2,7 @@
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE / Edge */
 }
+
 .scrollbar-hide::-webkit-scrollbar {
   display: none; /* Chrome / Safari / WebKit */
 }
@@ -19,7 +20,7 @@
   overflow: hidden;
 }
 
-.skeleton-shimmer::after,
+.smart-image-shimmer::after,
 .smart-image-shimmer::after {
   content: "";
   position: absolute;
@@ -28,7 +29,7 @@
   background: linear-gradient(
     100deg,
     transparent 20%,
-    rgba(196, 165, 123, 0.12) 50%,
+    transparent 50%,
     transparent 80%
   );
   animation: skeleton-sweep 1.7s ease-in-out infinite;
@@ -39,6 +40,6 @@
   .smart-image-shimmer::after {
     animation: none;
     transform: none;
-    background: rgba(196, 165, 123, 0.06);
+    background: transparent;
   }
 }
