@@ -39,8 +39,8 @@ export function Portfolio() {
   const featuredItem: { title: string; category: string; to: string; image: ImageId } = {
     title: t('portfolio.featured_title'),
     category: t('portfolio.featured_category'),
-    to: "/products/flooring",
-    image: "home/hero-flooring",
+    to: "/products/doors",
+    image: "home/hero-doors",
   };
 
   const gridItems: { title: string; category: string; to: string; image: ImageId }[] = [
