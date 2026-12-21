@@ -2,6 +2,13 @@ import { lazy, Suspense } from "react";
 import { createBrowserRouter, Navigate } from "react-router";
 import { Root } from "./Root";
 import { Home } from "./pages/Home";
+import {
+  CatalogPageSkeleton,
+  ContactPageSkeleton,
+  DoorPageSkeleton,
+  GalleryPageSkeleton,
+  ListingPageSkeleton,
+} from "./components/Skeletons";
 
 const ContactPage      = lazy(() => import("./pages/ContactPage").then(m => ({ default: m.ContactPage })));
 const DoorsPage        = lazy(() => import("./pages/products/DoorsPage").then(m => ({ default: m.DoorsPage })));
@@ -16,15 +23,7 @@ const FlooringPage     = lazy(() => import("./pages/products/FlooringPage").then
 const FurniturePage    = lazy(() => import("./pages/products/FurniturePage").then(m => ({ default: m.FurniturePage })));
 const CustomPage       = lazy(() => import("./pages/products/CustomPage").then(m => ({ default: m.CustomPage })));
 
-function Fallback() {
-  return (
-    <div className="min-h-screen bg-[#0A0806] flex items-center justify-center">
-      <div className="size-8 rounded-full border-2 border-[#C4A57B]/30 border-t-[#C4A57B] animate-spin" />
-    </div>
-  );
-}
-
-function withSuspense(Component: React.ComponentType) {
+function withSuspense(Component: React.ComponentType, Fallback: React.ComponentType) {
   return (
     <Suspense fallback={<Fallback />}>
       <Component />
@@ -37,20 +36,20 @@ export const router = createBrowserRouter([
     path: "/",
     Component: Root,
     children: [
-      { index: true,                            Component: Home },
-      { path: "contact",                        element: withSuspense(ContactPage) },
-      { path: "products/doors",                 element: withSuspense(DoorsPage) },
-      { path: "products/doors/skin",            element: withSuspense(SkinDoorsPage) },
-      { path: "products/doors/flush",           element: withSuspense(FlushDoorsPage) },
-      { path: "products/doors/lacquer",         element: withSuspense(LacquerDoorsPage) },
-      { path: "products/doors/steel",           element: withSuspense(SteelDoorsPage) },
-      { path: "products/doors/smart-solutions", element: withSuspense(SmartSolutionsPage) },
-      { path: "products/doors/pvc",             element: withSuspense(PvcDoorsPage) },
-      { path: "products/doors/folding",         element: <Navigate to="/products/doors/smart-solutions" replace /> },
-      { path: "products/lumber-veneer",         element: withSuspense(LumberVeneerPage) },
-      { path: "products/flooring",              element: withSuspense(FlooringPage) },
-      { path: "products/furniture",             element: withSuspense(FurniturePage) },
-      { path: "products/custom",                element: withSuspense(CustomPage) },
+      { index: true,                                  Component: Home },
+      { path: "contact",                              element: withSuspense(ContactPage, ContactPageSkeleton) },
+      { path: "products/doors",                       element: withSuspense(DoorsPage, ListingPageSkeleton) },
+      { path: "products/doors/skin",                  element: withSuspense(SkinDoorsPage, DoorPageSkeleton) },
+      { path: "products/doors/flush",                 element: withSuspense(FlushDoorsPage, DoorPageSkeleton) },
+      { path: "products/doors/lacquer",               element: withSuspense(LacquerDoorsPage, DoorPageSkeleton) },
+      { path: "products/doors/steel",                 element: withSuspense(SteelDoorsPage, DoorPageSkeleton) },
+      { path: "products/doors/smart-solutions",       element: withSuspense(SmartSolutionsPage, GalleryPageSkeleton) },
+      { path: "products/doors/pvc",                   element: withSuspense(PvcDoorsPage, DoorPageSkeleton) },
+      { path: "products/doors/folding",               element: <Navigate to="/products/doors/smart-solutions" replace /> },
+      { path: "products/lumber-veneer",               element: withSuspense(LumberVeneerPage, GalleryPageSkeleton) },
+      { path: "products/flooring",                    element: withSuspense(FlooringPage, CatalogPageSkeleton) },
+      { path: "products/furniture",                   element: withSuspense(FurniturePage, GalleryPageSkeleton) },
+      { path: "products/custom",                      element: withSuspense(CustomPage, GalleryPageSkeleton) },
     ],
   },
 ]);

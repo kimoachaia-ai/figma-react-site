@@ -3,7 +3,7 @@ import { useSearchParams } from "react-router";
 import { Phone, MapPin, Instagram, Send, CheckCircle2, Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import achaiaLogo from "../../imports/achaia_wood-logo__1_.png";
+import { SmartImage } from "./SmartImage";
 
 // English values used in URL params — labels translated in UI
 const DOOR_TYPE_VALUES = [
@@ -194,7 +194,7 @@ export function Contact() {
           </span>
           <h2
             className="text-5xl leading-tight text-[#D4C5B0] mt-4 mb-6"
-            style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+            style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
           >
             {t('contact.title')}
           </h2>
@@ -213,7 +213,7 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-[#8B7355] mb-1">{t('contact.whatsapp')}</p>
-                  <p className="text-[#D4C5B0] text-xl select-all cursor-text" style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}>
+                  <p className="text-[#D4C5B0] text-xl select-all cursor-text" style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}>
                     +20 1271242220 <br />+20 1271242221
                   </p>
                 </div>
@@ -228,7 +228,7 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-[#8B7355] mb-1">{t('contact.facebook')}</p>
-                  <p className="text-[#D4C5B0] text-xl" style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}>/AchaiaWood</p>
+                  <p className="text-[#D4C5B0] text-xl" style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}>/AchaiaWood</p>
                 </div>
               </a>
 
@@ -239,7 +239,7 @@ export function Contact() {
                 </div>
                 <div>
                   <p className="text-sm text-[#8B7355] mb-1">{t('contact.instagram')}</p>
-                  <p className="text-[#D4C5B0] text-xl" style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}>@achaiawood</p>
+                  <p className="text-[#D4C5B0] text-xl" style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}>@achaiawood</p>
                 </div>
               </a>
             </div>
@@ -251,7 +251,7 @@ export function Contact() {
               </div>
               <div>
                 <p className="text-sm text-[#8B7355] mb-1">{t('contact.location')}</p>
-                <p className="text-[#D4C5B0] text-lg" style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}>
+                <p className="text-[#D4C5B0] text-lg" style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}>
                   Egypt<br />(Trading & Manufacturing)
                 </p>
                 <p className="text-[#C4A57B] text-xs mt-1">{t('contact.maps')}</p>
@@ -259,13 +259,19 @@ export function Contact() {
             </a>
 
             <div>
-              <img src={achaiaLogo} alt="Achaia Wood Logo" className="w-[300px] h-[300px] object-contain rounded-full mx-auto" />
+              <SmartImage
+                id="brand/logo"
+                alt="Achaia Wood Logo"
+                wrapperClassName="w-[300px] h-[300px] rounded-full mx-auto bg-transparent"
+                fit="contain"
+                sizes="300px"
+              />
             </div>
           </div>
 
           {/* Contact Form */}
           <div className="lg:col-span-3 bg-[#1A120F] rounded-3xl p-10 md:p-12 shadow-xl border border-[#C4A57B]/20">
-            <h3 className="text-3xl text-[#D4C5B0] mb-8" style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}>
+            <h3 className="text-3xl text-[#D4C5B0] mb-8" style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}>
               {t('contact.form_title')}
             </h3>
 

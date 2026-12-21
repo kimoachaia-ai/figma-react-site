@@ -5,9 +5,15 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "node scripts/images/check-images.mjs && vite build",
+    "preview": "vite preview",
+    "images:fetch": "node scripts/images/fetch-sources.mjs",
+    "images:build": "node scripts/images/build-images.mjs",
+    "images:brand": "node scripts/images/build-brand.mjs",
+    "images:check": "node scripts/images/check-images.mjs",
+    "fonts:fetch": "node scripts/fonts/fetch-fonts.mjs"
   },
+  "packageManager": "pnpm@9.15.9",
   "dependencies": {
     "clsx": "2.1.1",
     "i18next": "^26.4.2",
@@ -23,6 +29,7 @@
     "@tailwindcss/vite": "4.1.12",
     "@vitejs/plugin-react": "4.7.0",
     "puppeteer": "^25.12.0",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.1.12",
     "vite": "6.3.5"
   },

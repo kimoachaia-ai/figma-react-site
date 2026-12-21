@@ -2,8 +2,8 @@
 
 :root {
   /* Font families */
-  --font-serif: 'Cormorant', serif;
-  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-serif: 'Cormorant', 'Cairo', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Cairo', sans-serif;
   
   /* Dark wood-inspired color palette */
   --color-black: #0A0806;
@@ -54,6 +54,12 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+}
+
+/* Arabic pages use the self-hosted Cairo face for both body copy and headings. */
+html[lang='ar'] {
+  --font-sans: 'Cairo', sans-serif;
+  --font-serif: 'Cairo', sans-serif;
 }
 
 .dark {

@@ -53,7 +53,7 @@ export function FoldingDoorsPage() {
                 </span>
                 <h1
                   className="text-5xl lg:text-6xl text-[#D4C5B0] mt-2 leading-tight"
-                  style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+                  style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
                 >
                   {t('folding_doors.title')}
                 </h1>
@@ -89,7 +89,7 @@ export function FoldingDoorsPage() {
         <div className="max-w-7xl mx-auto">
           <h2
             className="text-3xl text-[#D4C5B0] mb-12 text-center"
-            style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+            style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
           >
             {t('folding_doors.highlights_title')}
           </h2>
@@ -101,7 +101,7 @@ export function FoldingDoorsPage() {
                 </div>
                 <h3
                   className="text-xl text-[#D4C5B0] mb-3"
-                  style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+                  style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
                 >
                   {h.title}
                 </h3>
@@ -117,7 +117,7 @@ export function FoldingDoorsPage() {
         <div className="max-w-3xl mx-auto text-center">
           <h2
             className="text-4xl lg:text-5xl text-[#D4C5B0] mb-6"
-            style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+            style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
           >
             {t('folding_doors.cta_title')}
           </h2>

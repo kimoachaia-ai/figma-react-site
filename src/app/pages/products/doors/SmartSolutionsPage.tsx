@@ -3,13 +3,15 @@ import { Link } from "react-router";
 import { ChevronLeft, ArrowRight, Shuffle, Ruler, Palette, Layers, MessageCircle, ZoomIn } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ImageLightbox } from "../../../components/ImageLightbox";
+import { SmartImage } from "../../../components/SmartImage";
+import type { ImageId } from "../../../../assets/images";
 
-const IMAGES = [
-  "https://lh3.googleusercontent.com/d/1EE2iUaG3m0mdnBfVr53zEMLSEl5J9sqc",
-  "https://lh3.googleusercontent.com/d/1ICDzhwh6fcnJi08nPiU135crQgTXz0Ed",
-  "https://lh3.googleusercontent.com/d/1_gnQkkmttyRGtxupPrBIZ1jwRWKdtvKq",
-  "https://lh3.googleusercontent.com/d/1jhpLu2gRGGl6zWrb7ZKE4RcL0iyMqRHj",
-  "https://lh3.googleusercontent.com/d/1nPsoXi9LnsZcKef28tjsCQO49zZljPbE",
+const IMAGES: ImageId[] = [
+  "doors/smart-solutions/folding",
+  "doors/smart-solutions/sliding",
+  "doors/smart-solutions/hidden",
+  "doors/smart-solutions/pocket",
+  "doors/smart-solutions/barn",
 ];
 
 // English values for URL params
@@ -70,7 +72,7 @@ export function SmartSolutionsPage() {
                 </span>
                 <h1
                   className="text-5xl lg:text-6xl text-[#D4C5B0] mt-2 leading-tight"
-                  style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+                  style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
                 >
                   {t('smartSolutions.hero_title')}
                 </h1>
@@ -99,7 +101,7 @@ export function SmartSolutionsPage() {
                       </span>
                       <span
                         className="text-[#D4C5B0] text-xl leading-snug flex-1"
-                        style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+                        style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
                       >
                         {t(systemTypeTranslationKeys[i])}
                       </span>
@@ -132,7 +134,12 @@ export function SmartSolutionsPage() {
               onClick={() => setLightboxIndex(0)}
               className="group relative rounded-2xl overflow-hidden border border-[#C4A57B]/15 hover:border-[#C4A57B]/40 transition-all duration-300 row-span-2"
             >
-              <img src={IMAGES[0]} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              <SmartImage
+                id={IMAGES[0]}
+                alt={t(systemTypeTranslationKeys[0])}
+                wrapperClassName="absolute inset-0"
+                sizes="(min-width: 1024px) 300px, 50vw"
+              />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
                 <ZoomIn className="size-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
               </div>
@@ -141,7 +148,12 @@ export function SmartSolutionsPage() {
               onClick={() => setLightboxIndex(1)}
               className="group relative rounded-2xl overflow-hidden border border-[#C4A57B]/15 hover:border-[#C4A57B]/40 transition-all duration-300"
             >
-              <img src={IMAGES[1]} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              <SmartImage
+                id={IMAGES[1]}
+                alt={t(systemTypeTranslationKeys[1])}
+                wrapperClassName="absolute inset-0"
+                sizes="(min-width: 1024px) 300px, 50vw"
+              />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
                 <ZoomIn className="size-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
               </div>
@@ -150,7 +162,12 @@ export function SmartSolutionsPage() {
               onClick={() => setLightboxIndex(2)}
               className="group relative rounded-2xl overflow-hidden border border-[#C4A57B]/15 hover:border-[#C4A57B]/40 transition-all duration-300"
             >
-              <img src={IMAGES[2]} alt="" className="absolute inset-0 w-full h-full object-cover" />
+              <SmartImage
+                id={IMAGES[2]}
+                alt={t(systemTypeTranslationKeys[2])}
+                wrapperClassName="absolute inset-0"
+                sizes="(min-width: 1024px) 300px, 50vw"
+              />
               <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
                 <ZoomIn className="size-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
               </div>
@@ -163,13 +180,19 @@ export function SmartSolutionsPage() {
       <section className="px-6 lg:px-12 pb-4">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-5 gap-3 h-64">
-            {IMAGES.map((src, i) => (
+            {IMAGES.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setLightboxIndex(i)}
                 className="group relative rounded-xl overflow-hidden border border-[#C4A57B]/15 hover:border-[#C4A57B]/50 transition-all duration-300"
               >
-                <img src={src} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <SmartImage
+                  id={IMAGES[i]}
+                  alt={t(systemTypeTranslationKeys[i])}
+                  wrapperClassName="absolute inset-0"
+                  className="group-hover:scale-105 transition-transform duration-500"
+                  sizes="(min-width: 1024px) 240px, 20vw"
+                />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-all duration-300 flex items-center justify-center">
                   <ZoomIn className="size-5 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
                 </div>
@@ -187,7 +210,7 @@ export function SmartSolutionsPage() {
         <div className="max-w-7xl mx-auto">
           <h2
             className="text-3xl text-[#D4C5B0] mb-12 text-center"
-            style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+            style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
           >
             {t('smartSolutions.highlights_title')}
           </h2>
@@ -199,7 +222,7 @@ export function SmartSolutionsPage() {
                 </div>
                 <h3
                   className="text-xl text-[#D4C5B0] mb-3"
-                  style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+                  style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
                 >
                   {t(h.titleKey)}
                 </h3>
@@ -215,7 +238,7 @@ export function SmartSolutionsPage() {
         <div className="max-w-3xl mx-auto text-center">
           <h2
             className="text-4xl lg:text-5xl text-[#D4C5B0] mb-6"
-            style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+            style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
           >
             {t('smartSolutions.cta_title')}
           </h2>
@@ -239,6 +262,7 @@ export function SmartSolutionsPage() {
           index={lightboxIndex}
           onClose={() => setLightboxIndex(null)}
           onNavigate={setLightboxIndex}
+          altText={t(systemTypeTranslationKeys[lightboxIndex])}
         />
       )}
     </div>

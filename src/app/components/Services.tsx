@@ -55,7 +55,7 @@ export function Services() {
           <h2
             className="text-5xl leading-tight text-[#D4C5B0] mt-4 mb-6"
             style={{
-              fontFamily: "Cormorant, serif",
+              fontFamily: "Cormorant, Cairo, serif",
               fontWeight: 600,
             }}
           >
@@ -83,7 +83,7 @@ export function Services() {
                 <h3
                   className="text-2xl text-[#D4C5B0] mb-4"
                   style={{
-                    fontFamily: "Cormorant, serif",
+                    fontFamily: "Cormorant, Cairo, serif",
                     fontWeight: 600,
                   }}
                 >
@@ -116,7 +116,7 @@ export function Services() {
             <h3
               className="text-4xl mb-4 text-[#D4C5B0]"
               style={{
-                fontFamily: "Cormorant, serif",
+                fontFamily: "Cormorant, Cairo, serif",
                 fontWeight: 600,
               }}
             >

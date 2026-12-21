@@ -1,6 +1,6 @@
 import { Factory, Sparkles, Globe, Award } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { SmartImage } from "./SmartImage";
 
 export function About() {
   const { t } = useTranslation();
@@ -17,10 +17,11 @@ export function About() {
           {/* Image Side */}
           <div className="relative">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-[#C4A57B]/20">
-              <ImageWithFallback
-                src="https://images.unsplash.com/photo-1777793919056-72717077d724?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHxsdW1iZXIlMjB3b29kJTIwcGxhbmtzJTIwc3RhY2tlZCUyMHdhcmVob3VzZXxlbnwxfHx8fDE3ODM5NDg2Mjh8MA&ixlib=rb-4.1.0&q=80&w=1080"
+              <SmartImage
+                id="home/about-warehouse"
                 alt="Achaia Wood warehouse"
-                className="w-full h-[600px] object-cover"
+                wrapperClassName="w-full h-[600px]"
+                sizes="(min-width: 1024px) 560px, 100vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A0806]/60 to-transparent" />
             </div>
@@ -30,7 +31,7 @@ export function About() {
               <p
                 className="text-[#C4A57B] text-5xl"
                 style={{
-                  fontFamily: "Cormorant, serif",
+                  fontFamily: "Cormorant, Cairo, serif",
                   fontWeight: 700,
                 }}
               >
@@ -51,7 +52,7 @@ export function About() {
               <h2
                 className="text-5xl leading-tight text-[#D4C5B0] mt-4 mb-6"
                 style={{
-                  fontFamily: "Cormorant, serif",
+                  fontFamily: "Cormorant, Cairo, serif",
                   fontWeight: 600,
                 }}
               >
@@ -76,7 +77,7 @@ export function About() {
                   <h4
                     className="text-[#D4C5B0] mb-1 text-lg"
                     style={{
-                      fontFamily: "Cormorant, serif",
+                      fontFamily: "Cormorant, Cairo, serif",
                       fontWeight: 600,
                     }}
                   >
@@ -96,7 +97,7 @@ export function About() {
                   <h4
                     className="text-[#D4C5B0] mb-1 text-lg"
                     style={{
-                      fontFamily: "Cormorant, serif",
+                      fontFamily: "Cormorant, Cairo, serif",
                       fontWeight: 600,
                     }}
                   >
@@ -116,7 +117,7 @@ export function About() {
                   <h4
                     className="text-[#D4C5B0] mb-1 text-lg"
                     style={{
-                      fontFamily: "Cormorant, serif",
+                      fontFamily: "Cormorant, Cairo, serif",
                       fontWeight: 600,
                     }}
                   >
@@ -136,7 +137,7 @@ export function About() {
                   <h4
                     className="text-[#D4C5B0] mb-1 text-lg"
                     style={{
-                      fontFamily: "Cormorant, serif",
+                      fontFamily: "Cormorant, Cairo, serif",
                       fontWeight: 600,
                     }}
                   >

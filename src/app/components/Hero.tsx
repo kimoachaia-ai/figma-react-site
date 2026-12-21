@@ -1,9 +1,7 @@
 import { ArrowRight, Calendar, Shield } from "lucide-react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import { ImageWithFallback } from "./figma/ImageWithFallback";
-import flooringImg from "../../imports/parquet_home_page_me.png";
-import kitchenImg from "../../imports/ChatGPT_Image_Jun_17__2026__01_19_10_PM.png";
+import { SmartImage } from "./SmartImage";
 
 export function Hero() {
   const { t } = useTranslation();
@@ -39,7 +37,7 @@ export function Hero() {
             <h1
               className="text-5xl md:text-6xl lg:text-7xl leading-[1.1] text-[#D4C5B0] tracking-tight"
               style={{
-                fontFamily: "Cormorant, serif",
+                fontFamily: "Cormorant, Cairo, serif",
                 fontWeight: 600,
               }}
             >
@@ -83,7 +81,7 @@ export function Hero() {
                   <p
                     className="text-2xl text-[#D4C5B0]"
                     style={{
-                      fontFamily: "Cormorant, serif",
+                      fontFamily: "Cormorant, Cairo, serif",
                       fontWeight: 600,
                     }}
                   >
@@ -102,7 +100,7 @@ export function Hero() {
                   <p
                     className="text-2xl text-[#D4C5B0]"
                     style={{
-                      fontFamily: "Cormorant, serif",
+                      fontFamily: "Cormorant, Cairo, serif",
                       fontWeight: 600,
                     }}
                   >
@@ -121,30 +119,39 @@ export function Hero() {
             <div className="relative h-[700px] w-full">
               {/* Top Circle */}
               <div className="absolute top-0 right-0 w-[320px] h-[320px] rounded-full overflow-hidden shadow-2xl border-4 border-[#C4A57B]/20">
-                <ImageWithFallback
-                  src="https://images.unsplash.com/photo-1603673298820-40d77252226d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b29kZW4lMjBkb29ycyUyMGludGVyaW9yJTIwZGVzaWdufGVufDF8fHx8MTc4Mzk0ODYyNXww&ixlib=rb-4.1.0&q=80&w=1080"
+                <SmartImage
+                  id="home/hero-doors"
                   alt="Premium wooden doors"
-                  className="w-full h-full object-cover scale-110"
+                  wrapperClassName="w-full h-full"
+                  className="scale-110"
+                  sizes="320px"
+                  priority
                 />
                 <div className="absolute inset-0 bg-gradient-to-br from-[#C4A57B]/10 to-transparent" />
               </div>
 
               {/* Middle Circle */}
               <div className="absolute top-32 left-0 w-[340px] h-[340px] rounded-full overflow-hidden shadow-2xl border-4 border-[#C4A57B]/20">
-                <ImageWithFallback
-                  src={flooringImg}
+                <SmartImage
+                  id="home/hero-flooring"
                   alt="Laminate flooring"
-                  className="w-full h-full object-cover scale-110"
+                  wrapperClassName="w-full h-full"
+                  className="scale-110"
+                  sizes="340px"
+                  eager
                 />
                 <div className="absolute inset-0 bg-gradient-to-br from-[#C4A57B]/10 to-transparent" />
               </div>
 
               {/* Bottom Circle */}
               <div className="absolute bottom-0 right-12 w-[280px] h-[280px] rounded-full overflow-hidden shadow-2xl border-4 border-[#C4A57B]/20">
-                <ImageWithFallback
-                  src={kitchenImg}
+                <SmartImage
+                  id="home/hero-kitchen"
                   alt="Custom kitchen installation"
-                  className="w-full h-full object-cover scale-110"
+                  wrapperClassName="w-full h-full"
+                  className="scale-110"
+                  sizes="280px"
+                  eager
                 />
                 <div className="absolute inset-0 bg-gradient-to-br from-[#C4A57B]/10 to-transparent" />
               </div>
@@ -156,10 +163,11 @@ export function Hero() {
 
           {/* Mobile Image */}
           <div className="lg:hidden rounded-3xl overflow-hidden shadow-2xl border border-[#C4A57B]/20">
-            <ImageWithFallback
-              src="https://images.unsplash.com/photo-1603673298820-40d77252226d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHx3b29kZW4lMjBkb29ycyUyMGludGVyaW9yJTIwZGVzaWdufGVufDF8fHx8MTc4Mzk0ODYyNXww&ixlib=rb-4.1.0&q=80&w=1080"
+            <SmartImage
+              id="home/hero-doors"
               alt="Achaia Wood products"
-              className="w-full h-[500px] object-cover"
+              wrapperClassName="w-full h-[500px]"
+              sizes="100vw"
             />
           </div>
         </div>

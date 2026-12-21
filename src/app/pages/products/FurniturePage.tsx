@@ -3,13 +3,15 @@ import { Link, useNavigate } from "react-router";
 import { Armchair, ArrowLeft, ArrowRight, MessageCircle, ZoomIn } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ImageLightbox } from "../../components/ImageLightbox";
+import { SmartImage } from "../../components/SmartImage";
+import type { ImageId } from "../../../assets/images";
 
-const IMAGES = [
-  "https://lh3.googleusercontent.com/d/1MbFU4ONLXK2Oyy4ryyLfB7cKtK7vsuvi",
-  "https://lh3.googleusercontent.com/d/1Y8NM7eX-6EIfdKywD0NxNACSafcRHN8q",
-  "https://lh3.googleusercontent.com/d/1f_3yqG5tQCJiua_osWAZvK3NZxuX7KAH",
-  "https://lh3.googleusercontent.com/d/1msUbnNEERYdU0rngEGj2jm6sIzklvCe_",
-  "https://lh3.googleusercontent.com/d/1qMu5ohEMzIFA_0JHQaNLzPmO1YcJB95P",
+const IMAGES: ImageId[] = [
+  "furniture/gallery-1",
+  "furniture/gallery-2",
+  "furniture/gallery-3",
+  "furniture/gallery-4",
+  "furniture/gallery-5",
 ];
 
 export function FurniturePage() {
@@ -57,7 +59,7 @@ export function FurniturePage() {
                   </span>
                   <h1
                     className="text-5xl lg:text-6xl text-[#D4C5B0] mt-2 leading-tight"
-                    style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+                    style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
                   >
                     {t('furniture.title')}
                   </h1>
@@ -82,7 +84,12 @@ export function FurniturePage() {
                 onClick={() => setLightboxIndex(0)}
                 className="group relative rounded-2xl overflow-hidden border border-[#C4A57B]/15 hover:border-[#C4A57B]/40 transition-all duration-300 row-span-2"
               >
-                <img src={IMAGES[0]} alt="" className="absolute inset-0 w-full h-full object-cover" />
+                <SmartImage
+                  id={IMAGES[0]}
+                  alt={`${t('furniture.title')} 1`}
+                  wrapperClassName="absolute inset-0"
+                  sizes="(min-width: 1024px) 300px, 50vw"
+                />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
                   <ZoomIn className="size-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
                 </div>
@@ -92,7 +99,12 @@ export function FurniturePage() {
                 onClick={() => setLightboxIndex(1)}
                 className="group relative rounded-2xl overflow-hidden border border-[#C4A57B]/15 hover:border-[#C4A57B]/40 transition-all duration-300"
               >
-                <img src={IMAGES[1]} alt="" className="absolute inset-0 w-full h-full object-cover" />
+                <SmartImage
+                  id={IMAGES[1]}
+                  alt={`${t('furniture.title')} 2`}
+                  wrapperClassName="absolute inset-0"
+                  sizes="(min-width: 1024px) 300px, 50vw"
+                />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
                   <ZoomIn className="size-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
                 </div>
@@ -102,7 +114,12 @@ export function FurniturePage() {
                 onClick={() => setLightboxIndex(2)}
                 className="group relative rounded-2xl overflow-hidden border border-[#C4A57B]/15 hover:border-[#C4A57B]/40 transition-all duration-300"
               >
-                <img src={IMAGES[2]} alt="" className="absolute inset-0 w-full h-full object-cover" />
+                <SmartImage
+                  id={IMAGES[2]}
+                  alt={`${t('furniture.title')} 3`}
+                  wrapperClassName="absolute inset-0"
+                  sizes="(min-width: 1024px) 300px, 50vw"
+                />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-all duration-300 flex items-center justify-center">
                   <ZoomIn className="size-6 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
                 </div>
@@ -116,13 +133,19 @@ export function FurniturePage() {
       <section className="px-6 lg:px-12 pb-4">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-5 gap-3 h-64">
-            {IMAGES.map((src, i) => (
+            {IMAGES.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setLightboxIndex(i)}
                 className="group relative rounded-xl overflow-hidden border border-[#C4A57B]/15 hover:border-[#C4A57B]/50 transition-all duration-300"
               >
-                <img src={src} alt="" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <SmartImage
+                  id={IMAGES[i]}
+                  alt={`${t('furniture.title')} ${i + 1}`}
+                  wrapperClassName="absolute inset-0"
+                  className="group-hover:scale-105 transition-transform duration-500"
+                  sizes="(min-width: 1024px) 240px, 20vw"
+                />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-all duration-300 flex items-center justify-center">
                   <ZoomIn className="size-5 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-200" />
                 </div>
@@ -141,7 +164,7 @@ export function FurniturePage() {
           <div>
             <h2
               className="text-3xl text-[#D4C5B0] mb-8"
-              style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+              style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
             >
               {t('common.what_we_offer')}
             </h2>
@@ -159,7 +182,7 @@ export function FurniturePage() {
                     </span>
                     <span
                       className="text-[#D4C5B0] text-xl leading-snug flex-1"
-                      style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+                      style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
                     >
                       {f}
                     </span>
@@ -188,7 +211,7 @@ export function FurniturePage() {
           <div className="bg-gradient-to-br from-[#2D1F1A] to-[#1A120F] rounded-3xl p-10 border border-[#C4A57B]/15">
             <h2
               className="text-3xl text-[#D4C5B0] mb-6"
-              style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+              style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
             >
               {t('common.about_product_line')}
             </h2>
@@ -202,7 +225,7 @@ export function FurniturePage() {
         <div className="max-w-7xl mx-auto bg-gradient-to-br from-[#2D1F1A] to-[#3E2723] rounded-3xl p-12 text-center border border-[#C4A57B]/20">
           <h3
             className="text-4xl text-[#D4C5B0] mb-4"
-            style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+            style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
           >
             {t('common.custom_cta_title')}
           </h3>
@@ -225,6 +248,7 @@ export function FurniturePage() {
           index={lightboxIndex}
           onClose={() => setLightboxIndex(null)}
           onNavigate={setLightboxIndex}
+          altText={`${t('furniture.title')} ${lightboxIndex + 1}`}
         />
       )}
     </div>

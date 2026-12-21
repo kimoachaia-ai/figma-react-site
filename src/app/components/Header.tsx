@@ -2,7 +2,7 @@ import { Menu, X, Phone, ChevronDown, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
-import achaiaLogo from "../../imports/achaia_wood-logo__1_.png";
+import { SmartImage } from "./SmartImage";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 
 const doorSubLinks = [
@@ -59,9 +59,16 @@ export function Header() {
         <div className="flex justify-between items-center h-24">
           {/* Logo */}
           <button onClick={() => scrollToSection("home")} className="flex items-center gap-3">
-            <img src={achaiaLogo} alt="Achaia Wood Logo" className="h-16 w-16 object-contain" />
+            <SmartImage
+              id="brand/logo"
+              alt="Achaia Wood Logo"
+              wrapperClassName="h-16 w-16 shrink-0 bg-transparent"
+              fit="contain"
+              sizes="64px"
+              priority
+            />
             <div className="text-[#C4A57B]">
-              <h3 className="text-2xl tracking-tight leading-none" style={{ fontFamily: "Cormorant, serif", fontWeight: 700 }}>
+              <h3 className="text-2xl tracking-tight leading-none" style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 700 }}>
                 Achaia Wood
               </h3>
               <p className="text-[10px] text-[#8B7355] tracking-[0.2em] uppercase mt-0.5">Est. 1950 — Egypt</p>

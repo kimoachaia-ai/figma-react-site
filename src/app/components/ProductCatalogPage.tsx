@@ -4,9 +4,11 @@ import { Link, useNavigate } from "react-router";
 import { ArrowLeft, ArrowRight, MessageCircle, ChevronLeft, ChevronRight, X, ZoomIn } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { SmartImage } from "./SmartImage";
+import type { ImageId } from "../../assets/images";
 
 export interface ProductVariant {
-  image: string;
+  image: ImageId;
   color: string;
 }
 
@@ -94,12 +96,21 @@ function Lightbox({ variants, index, onClose, onNavigate }: {
       )}
 
       {/* Image */}
-      <img
-        src={active.image}
-        alt={active.color}
-        className="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain"
+      <div
+        className="flex h-[88vh] w-full max-w-5xl items-center justify-center"
         onClick={(e) => e.stopPropagation()}
-      />
+      >
+        <SmartImage
+          key={active.image}
+          id={active.image}
+          alt={active.color}
+          wrapperClassName="h-full w-full max-h-full rounded-2xl shadow-2xl bg-transparent"
+          fit="contain"
+          aspect={null}
+          sizes="(min-width: 1024px) 1024px, 95vw"
+          priority
+        />
+      </div>
 
       {/* Next */}
       {total > 1 && (
@@ -176,16 +187,15 @@ function ProductCard({ product, contactCategory }: { product: ProductItem; conta
         onTouchEnd={onTouchEnd}
         onClick={() => setLightbox(true)}
       >
-        {variants.map((v, i) => (
-          <img
-            key={i}
-            src={v.image}
-            alt={i === current ? `${product.name} — ${v.color}` : ""}
-            className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-300 ${
-              i === current ? "opacity-100" : "opacity-0 pointer-events-none"
-            }`}
-          />
-        ))}
+        <SmartImage
+          key={activeVariant.image}
+          id={activeVariant.image}
+          alt={`${product.name} — ${activeVariant.color}`}
+          wrapperClassName="absolute inset-0 bg-transparent"
+          fit="contain"
+          aspect={null}
+          sizes="(min-width: 1280px) 300px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+        />
 
         {/* Zoom hint */}
         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
@@ -247,7 +257,7 @@ function ProductCard({ product, contactCategory }: { product: ProductItem; conta
       <div className="p-6 flex flex-col flex-1">
         <h3
           className="text-xl text-[#D4C5B0] mb-2 leading-snug"
-          style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+          style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
         >
           {product.name}
         </h3>
@@ -345,7 +355,7 @@ export function ProductCatalogPage({
               </span>
               <h1
                 className="text-4xl lg:text-5xl text-[#D4C5B0] mt-2 mb-4 leading-tight"
-                style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+                style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
               >
                 {title}
               </h1>
@@ -404,7 +414,7 @@ export function ProductCatalogPage({
         <div className="max-w-7xl mx-auto bg-gradient-to-br from-[#2D1F1A] to-[#3E2723] rounded-3xl p-12 text-center border border-[#C4A57B]/20">
           <h3
             className="text-3xl text-[#D4C5B0] mb-4"
-            style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+            style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
           >
             {t('common.catalog_cta_title')}
           </h3>

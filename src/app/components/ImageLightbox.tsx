@@ -2,9 +2,11 @@ import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { SmartImage } from "./SmartImage";
+import type { ImageId } from "../../assets/images";
 
 interface Props {
-  images: string[];
+  images: ImageId[];
   index: number;
   onClose: () => void;
   onNavigate: (i: number) => void;
@@ -63,12 +65,20 @@ export function ImageLightbox({ images, index, onClose, onNavigate, altText = ""
         </button>
       )}
 
-      <img
-        src={images[index]}
-        alt={altText}
-        className="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain"
+      <div
+        className="flex h-[88vh] w-full max-w-5xl items-center justify-center"
         onClick={(e) => e.stopPropagation()}
-      />
+      >
+        <SmartImage
+          id={images[index]}
+          alt={altText}
+          wrapperClassName="h-full w-full max-w-full max-h-full rounded-2xl shadow-2xl bg-transparent"
+          fit="contain"
+          aspect={null}
+          sizes="(min-width: 1024px) 1024px, 95vw"
+          priority
+        />
+      </div>
 
       {total > 1 && (
         <button

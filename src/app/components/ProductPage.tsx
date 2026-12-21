@@ -2,6 +2,8 @@ import { Link, useNavigate } from "react-router";
 import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { SmartImage } from "./SmartImage";
+import type { ImageId } from "../../assets/images";
 
 interface ProductPageProps {
   icon: LucideIcon;
@@ -10,7 +12,7 @@ interface ProductPageProps {
   description: string;
   features: string[];
   details: string;
-  imageSrc: string;
+  imageId: ImageId;
   contactCategory: string;
   featureEnquiries?: boolean;
 }
@@ -22,7 +24,7 @@ export function ProductPage({
   description,
   features,
   details,
-  imageSrc,
+  imageId,
   contactCategory,
   featureEnquiries = false,
 }: ProductPageProps) {
@@ -62,7 +64,7 @@ export function ProductPage({
                   </span>
                   <h1
                     className="text-5xl lg:text-6xl text-[#D4C5B0] mt-2 leading-tight"
-                    style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+                    style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
                   >
                     {title}
                   </h1>
@@ -80,13 +82,12 @@ export function ProductPage({
               </Link>
             </div>
 
-            <div className="rounded-3xl overflow-hidden border border-[#C4A57B]/15 shadow-2xl">
-              <img
-                src={imageSrc}
-                alt={title}
-                className="w-full h-[420px] object-cover"
-              />
-            </div>
+            <SmartImage
+              id={imageId}
+              alt={title}
+              wrapperClassName="w-full h-[420px] rounded-3xl border border-[#C4A57B]/15 shadow-2xl"
+              sizes="(min-width: 1024px) 560px, 100vw"
+            />
           </div>
         </div>
       </section>
@@ -98,7 +99,7 @@ export function ProductPage({
           <div>
             <h2
               className="text-3xl text-[#D4C5B0] mb-8"
-              style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+              style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
             >
               {t('common.what_we_offer')}
             </h2>
@@ -118,7 +119,7 @@ export function ProductPage({
                         </span>
                         <span
                           className="text-[#D4C5B0] text-xl leading-snug flex-1"
-                          style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+                          style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
                         >
                           {f}
                         </span>
@@ -159,7 +160,7 @@ export function ProductPage({
           <div className="bg-gradient-to-br from-[#2D1F1A] to-[#1A120F] rounded-3xl p-10 border border-[#C4A57B]/15">
             <h2
               className="text-3xl text-[#D4C5B0] mb-6"
-              style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+              style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
             >
               {t('common.about_product_line')}
             </h2>
@@ -173,7 +174,7 @@ export function ProductPage({
         <div className="max-w-7xl mx-auto bg-gradient-to-br from-[#2D1F1A] to-[#3E2723] rounded-3xl p-12 text-center border border-[#C4A57B]/20">
           <h3
             className="text-4xl text-[#D4C5B0] mb-4"
-            style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+            style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
           >
             {t('common.custom_cta_title')}
           </h3>

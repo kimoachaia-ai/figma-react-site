@@ -1,7 +1,7 @@
 import { Facebook, MapPin, Instagram, Phone } from 'lucide-react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import achaiaLogo from "../../imports/achaia_wood-logo__1_.png";
+import { SmartImage } from './SmartImage';
 
 export function Footer() {
   const { t } = useTranslation();
@@ -13,8 +13,14 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-1">
             <div className="flex items-center gap-3 mb-4">
-              <img src={achaiaLogo} alt="Achaia Wood Logo" className="h-10 w-10 object-contain" />
-              <h3 className="text-2xl text-[#C4A57B]" style={{ fontFamily: 'Cormorant, serif', fontWeight: 700 }}>
+              <SmartImage
+                id="brand/logo"
+                alt="Achaia Wood Logo"
+                wrapperClassName="h-10 w-10 shrink-0 bg-transparent"
+                fit="contain"
+                sizes="40px"
+              />
+              <h3 className="text-2xl text-[#C4A57B]" style={{ fontFamily: 'Cormorant, Cairo, serif', fontWeight: 700 }}>
                 Achaia Wood
               </h3>
             </div>
@@ -56,7 +62,7 @@ export function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h4 className="text-xl mb-6 text-[#D4C5B0]" style={{ fontFamily: 'Cormorant, serif', fontWeight: 600 }}>
+            <h4 className="text-xl mb-6 text-[#D4C5B0]" style={{ fontFamily: 'Cormorant, Cairo, serif', fontWeight: 600 }}>
               {t('footer.quick_links')}
             </h4>
             <ul className="space-y-3 text-[#8B7355]">
@@ -69,7 +75,7 @@ export function Footer() {
 
           {/* Products */}
           <div>
-            <h4 className="text-xl mb-6 text-[#D4C5B0]" style={{ fontFamily: 'Cormorant, serif', fontWeight: 600 }}>
+            <h4 className="text-xl mb-6 text-[#D4C5B0]" style={{ fontFamily: 'Cormorant, Cairo, serif', fontWeight: 600 }}>
               {t('footer.products_label')}
             </h4>
             <ul className="space-y-3 text-[#8B7355]">
@@ -91,7 +97,7 @@ export function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h4 className="text-xl mb-6 text-[#D4C5B0]" style={{ fontFamily: 'Cormorant, serif', fontWeight: 600 }}>
+            <h4 className="text-xl mb-6 text-[#D4C5B0]" style={{ fontFamily: 'Cormorant, Cairo, serif', fontWeight: 600 }}>
               {t('footer.contact_label')}
             </h4>
             <ul className="space-y-4 text-[#8B7355]">

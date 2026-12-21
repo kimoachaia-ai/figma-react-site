@@ -15,26 +15,18 @@ function ScrollToTop() {
 
 export function Root() {
   useEffect(() => {
-    const lang = i18n.language;
-    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
-    document.documentElement.lang = lang;
-    if (lang === 'ar') {
-      document.documentElement.style.fontFamily = "'Cairo', sans-serif";
-    } else {
-      document.documentElement.style.fontFamily = '';
-    }
+    const applyLanguage = (lng: string) => {
+      document.documentElement.dir = lng === 'ar' ? 'rtl' : 'ltr';
+      document.documentElement.lang = lng;
+    };
+    applyLanguage(i18n.language);
+    i18n.on('languageChanged', applyLanguage);
+    return () => i18n.off('languageChanged', applyLanguage);
   }, []);
 
   useEffect(() => {
     const handler = (lng: string) => {
-      document.documentElement.dir = lng === 'ar' ? 'rtl' : 'ltr';
-      document.documentElement.lang = lng;
       localStorage.setItem('lang', lng);
-      if (lng === 'ar') {
-        document.documentElement.style.fontFamily = "'Cairo', sans-serif";
-      } else {
-        document.documentElement.style.fontFamily = '';
-      }
     };
     i18n.on('languageChanged', handler);
     return () => i18n.off('languageChanged', handler);

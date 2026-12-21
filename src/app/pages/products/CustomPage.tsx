@@ -19,7 +19,7 @@ export function CustomPage() {
       ]}
       details={t('custom_mfg.details')}
       contactCategory="Custom Manufacturing"
-      imageSrc="https://images.unsplash.com/photo-1504148455328-c376907d081c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
+      imageId="pages/custom-workshop"
     />
   );
 }

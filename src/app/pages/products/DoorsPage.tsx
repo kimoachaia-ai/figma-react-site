@@ -80,7 +80,7 @@ export function DoorsPage() {
             </div>
             <div>
               <span className="text-[#C4A57B] text-sm tracking-widest uppercase font-medium">{t('doors.page_sub')}</span>
-              <h1 className="text-4xl lg:text-5xl text-[#D4C5B0] mt-2 mb-4 leading-tight" style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}>
+              <h1 className="text-4xl lg:text-5xl text-[#D4C5B0] mt-2 mb-4 leading-tight" style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}>
                 {t('doors.page_title')}
               </h1>
               <p className="text-[#8B7355] text-lg leading-relaxed max-w-2xl">
@@ -115,7 +115,7 @@ export function DoorsPage() {
 
                 <span className="text-[#C4A57B] text-xs tracking-widest uppercase font-medium mb-2">{t(d.subtitleKey)}</span>
 
-                <h2 className="text-2xl text-[#D4C5B0] mb-3" style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}>
+                <h2 className="text-2xl text-[#D4C5B0] mb-3" style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}>
                   {t(d.titleKey)}
                 </h2>
 

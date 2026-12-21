@@ -1,10 +1,8 @@
-import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { SmartImage } from "./SmartImage";
+import type { ImageId } from "../../assets/images";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
-import flooringImg from "../../imports/parquet_home_page_me.png";
-import kitchenImg from "../../imports/ChatGPT_Image_Jun_17__2026__01_19_10_PM.png";
-import veneerImg from "../../imports/veneer_sheets.jpg";
 
 function CardOverlay({ category, title }: { category: string; title: string }) {
   const { t } = useTranslation();
@@ -18,7 +16,7 @@ function CardOverlay({ category, title }: { category: string; title: string }) {
           </span>
           <h3
             className="text-3xl mb-3 text-[#D4C5B0]"
-            style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+            style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
           >
             {title}
           </h3>
@@ -38,31 +36,31 @@ function CardOverlay({ category, title }: { category: string; title: string }) {
 export function Portfolio() {
   const { t } = useTranslation();
 
-  const featuredItem = {
+  const featuredItem: { title: string; category: string; to: string; image: ImageId } = {
     title: t('portfolio.featured_title'),
     category: t('portfolio.featured_category'),
     to: "/products/flooring",
-    image: flooringImg,
+    image: "home/hero-flooring",
   };
 
-  const gridItems = [
+  const gridItems: { title: string; category: string; to: string; image: ImageId }[] = [
     {
       title: t('portfolio.item1_title'),
       category: t('portfolio.item1_category'),
       to: "/products/doors",
-      image: "https://images.unsplash.com/photo-1536160885591-301854e2ed04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHx3b29kZW4lMjBkb29ycyUyMGludGVyaW9yJTIwZGVzaWdufGVufDF8fHx8MTc4Mzk0ODYyNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      image: "home/portfolio-doors",
     },
     {
       title: t('portfolio.item2_title'),
       category: t('portfolio.item2_category'),
       to: "/products/furniture",
-      image: kitchenImg,
+      image: "home/hero-kitchen",
     },
     {
       title: t('portfolio.item3_title'),
       category: t('portfolio.item3_category'),
       to: "/products/lumber-veneer",
-      image: veneerImg,
+      image: "home/veneer-sheets",
     },
   ];
 
@@ -79,7 +77,7 @@ export function Portfolio() {
           </span>
           <h2
             className="text-5xl leading-tight text-[#D4C5B0] mt-4 mb-6"
-            style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+            style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
           >
             {t('portfolio.title')}
           </h2>
@@ -93,10 +91,12 @@ export function Portfolio() {
           to={featuredItem.to}
           className="group relative rounded-3xl overflow-hidden shadow-2xl hover:shadow-[#C4A57B]/20 transition-all duration-500 border border-[#C4A57B]/10 block mb-8"
         >
-          <ImageWithFallback
-            src={featuredItem.image}
+          <SmartImage
+            id={featuredItem.image}
             alt={featuredItem.title}
-            className="w-full h-[480px] object-cover group-hover:scale-105 transition-transform duration-700"
+            wrapperClassName="w-full h-[480px]"
+            className="transition-transform duration-700 group-hover:scale-105"
+            sizes="(min-width: 1280px) 1216px, 100vw"
           />
           <CardOverlay category={featuredItem.category} title={featuredItem.title} />
         </Link>
@@ -109,10 +109,12 @@ export function Portfolio() {
               to={item.to}
               className="group relative rounded-3xl overflow-hidden shadow-2xl hover:shadow-[#C4A57B]/20 transition-all duration-500 border border-[#C4A57B]/10"
             >
-              <ImageWithFallback
-                src={item.image}
+              <SmartImage
+                id={item.image}
                 alt={item.title}
-                className="w-full h-[380px] object-cover group-hover:scale-110 transition-transform duration-700"
+                wrapperClassName="w-full h-[380px]"
+                className="transition-transform duration-700 group-hover:scale-110"
+                sizes="(min-width: 768px) 33vw, 100vw"
               />
               <CardOverlay category={item.category} title={item.title} />
             </Link>

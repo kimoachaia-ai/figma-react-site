@@ -36,6 +36,9 @@ export default defineConfig({
 
   build: {
     outDir: 'dist',
+    // Never base64-inline images: keeps the JS bundle small and lets the browser
+    // cache responsive WebP files individually.
+    assetsInlineLimit: 0,
     rollupOptions: {
       // Exclude Figma Make's internal module — it only exists in the Make environment
       external: ['figma:foundry-client-api'],

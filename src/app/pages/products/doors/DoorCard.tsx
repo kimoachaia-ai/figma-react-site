@@ -1,11 +1,13 @@
 import { useState, useRef, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router";
-import { ChevronLeft, ChevronRight, DoorOpen, MessageCircle, X, ZoomIn } from "lucide-react";
+import { ChevronLeft, ChevronRight, MessageCircle, X, ZoomIn } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { SmartImage } from "../../../components/SmartImage";
+import type { ImageId } from "../../../../assets/images";
 
 export interface DoorVariant {
-  image: string;
+  image: ImageId;
   color: string;
 }
 
@@ -17,15 +19,6 @@ export interface DoorProduct {
   description: string;
   specs: string[];
   veneerOptions?: string[];
-}
-
-function PlaceholderImg({ label }: { label: string }) {
-  return (
-    <div className="absolute inset-0 w-full h-full bg-[#2D1F1A] flex flex-col items-center justify-center gap-2">
-      <DoorOpen className="size-10 text-[#C4A57B]/30" />
-      <span className="text-[#8B7355]/60 text-xs text-center px-4">{label}</span>
-    </div>
-  );
 }
 
 // ── Expanded modal ─────────────────────────────────────────────────────────
@@ -91,18 +84,21 @@ function DoorModal({ product, index, onClose, onNavigate }: {
       )}
 
       {/* Image */}
-      {active.image ? (
-        <img
-          src={active.image}
+      <div
+        className="flex h-[88vh] w-full max-w-4xl items-center justify-center"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <SmartImage
+          key={active.image}
+          id={active.image}
           alt={product.name}
-          className="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain"
-          onClick={(e) => e.stopPropagation()}
+          wrapperClassName="h-full w-full max-h-full rounded-2xl shadow-2xl bg-transparent"
+          fit="contain"
+          aspect={null}
+          sizes="(min-width: 1024px) 896px, 95vw"
+          priority
         />
-      ) : (
-        <div className="w-80 h-[480px] rounded-2xl bg-[#2D1F1A] border border-[#C4A57B]/15 flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
-          <PlaceholderImg label={product.name} />
-        </div>
-      )}
+      </div>
 
       {/* Next (right in LTR, left in RTL) */}
       {total > 1 && (
@@ -196,20 +192,15 @@ export function DoorCard({ product, doorType }: { product: DoorProduct; doorType
           onTouchEnd={onTouchEnd}
           onClick={() => setExpanded(true)}
         >
-          {variants.map((v, i) =>
-            v.image ? (
-              <img
-                key={i}
-                src={v.image}
-                alt={i === current ? product.name : ""}
-                className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-300 ${i === current ? "opacity-100" : "opacity-0 pointer-events-none"}`}
-              />
-            ) : (
-              <div key={i} className={`absolute inset-0 transition-opacity duration-300 ${i === current ? "opacity-100" : "opacity-0 pointer-events-none"}`}>
-                <PlaceholderImg label={product.name} />
-              </div>
-            )
-          )}
+          <SmartImage
+            key={variants[current].image}
+            id={variants[current].image}
+            alt={product.name}
+            wrapperClassName="absolute inset-0 bg-transparent"
+            fit="contain"
+            aspect={null}
+            sizes="(min-width: 1280px) 300px, (min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+          />
 
           {/* Expand hint */}
           <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
@@ -254,7 +245,7 @@ export function DoorCard({ product, doorType }: { product: DoorProduct; doorType
         <div className="p-5 flex flex-col gap-3 flex-1">
           <h3
             className="text-lg text-[#D4C5B0] leading-snug"
-            style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+            style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
           >
             {translateDoorName(product.name)}
           </h3>
@@ -381,7 +372,7 @@ export function DoorPageShell({ title, subtitle, description, icon: Icon, doorTy
             </div>
             <div>
               <span className="text-[#C4A57B] text-sm tracking-widest uppercase font-medium">{subtitle}</span>
-              <h1 className="text-4xl lg:text-5xl text-[#D4C5B0] mt-2 mb-4 leading-tight" style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}>
+              <h1 className="text-4xl lg:text-5xl text-[#D4C5B0] mt-2 mb-4 leading-tight" style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}>
                 {title}
               </h1>
               <p className="text-[#8B7355] text-lg leading-relaxed max-w-2xl">{description}</p>
@@ -396,7 +387,7 @@ export function DoorPageShell({ title, subtitle, description, icon: Icon, doorTy
 
       <section className="py-16 px-6 lg:px-12">
         <div className="max-w-7xl mx-auto bg-gradient-to-br from-[#2D1F1A] to-[#3E2723] rounded-3xl p-12 text-center border border-[#C4A57B]/20">
-          <h3 className="text-3xl text-[#D4C5B0] mb-4" style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}>
+          <h3 className="text-3xl text-[#D4C5B0] mb-4" style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}>
             {t('doors.shell_cta_title')}
           </h3>
           <p className="text-[#8B7355] mb-8 max-w-xl mx-auto">

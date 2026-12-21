@@ -1,22 +1,21 @@
 import { Link, useNavigate } from "react-router";
 import { ArrowLeft, ArrowRight, FlipHorizontal, MessageCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { SmartImage } from "../../components/SmartImage";
+import type { ImageId } from "../../../assets/images";
 
-const images = [
+const images: { id: ImageId; alt: string }[] = [
   {
-    src: "https://images.unsplash.com/photo-1769430838012-8e1270d41f46?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+    id: "pages/lumber-warehouse",
     alt: "Stacked wood boards in a warehouse",
-    span: "row-span-2",
   },
   {
-    src: "https://images.unsplash.com/photo-1634672652995-ee7525bce595?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+    id: "pages/lumber-hardwood",
     alt: "Hardwood planks stacked side by side",
-    span: "",
   },
   {
-    src: "https://images.unsplash.com/photo-1736506159776-22ca388780fa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+    id: "pages/lumber-veneer",
     alt: "Natural wood veneer grain close-up",
-    span: "",
   },
 ];
 
@@ -71,7 +70,7 @@ export function LumberVeneerPage() {
                   </span>
                   <h1
                     className="text-5xl lg:text-6xl text-[#D4C5B0] mt-2 leading-tight"
-                    style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+                    style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
                   >
                     {t('lumber.title')}
                   </h1>
@@ -92,27 +91,30 @@ export function LumberVeneerPage() {
             {/* Multi-image grid */}
             <div className="grid grid-cols-2 grid-rows-2 gap-3 h-[440px]">
               {/* Large left image — spans both rows */}
-              <div className="row-span-2 rounded-2xl overflow-hidden border border-[#C4A57B]/15">
-                <img
-                  src={images[0].src}
+              <div className="relative row-span-2 rounded-2xl overflow-hidden border border-[#C4A57B]/15">
+                <SmartImage
+                  id={images[0].id}
                   alt={images[0].alt}
-                  className="w-full h-full object-cover"
+                  wrapperClassName="absolute inset-0"
+                  sizes="(min-width: 1024px) 300px, 50vw"
                 />
               </div>
               {/* Top-right */}
-              <div className="rounded-2xl overflow-hidden border border-[#C4A57B]/15">
-                <img
-                  src={images[1].src}
+              <div className="relative rounded-2xl overflow-hidden border border-[#C4A57B]/15">
+                <SmartImage
+                  id={images[1].id}
                   alt={images[1].alt}
-                  className="w-full h-full object-cover"
+                  wrapperClassName="absolute inset-0"
+                  sizes="(min-width: 1024px) 300px, 50vw"
                 />
               </div>
               {/* Bottom-right */}
-              <div className="rounded-2xl overflow-hidden border border-[#C4A57B]/15">
-                <img
-                  src={images[2].src}
+              <div className="relative rounded-2xl overflow-hidden border border-[#C4A57B]/15">
+                <SmartImage
+                  id={images[2].id}
                   alt={images[2].alt}
-                  className="w-full h-full object-cover"
+                  wrapperClassName="absolute inset-0"
+                  sizes="(min-width: 1024px) 300px, 50vw"
                 />
               </div>
             </div>
@@ -126,7 +128,7 @@ export function LumberVeneerPage() {
           <div>
             <h2
               className="text-3xl text-[#D4C5B0] mb-8"
-              style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+              style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
             >
               {t('common.what_we_offer')}
             </h2>
@@ -145,7 +147,7 @@ export function LumberVeneerPage() {
                       </span>
                       <span
                         className="text-[#D4C5B0] text-xl leading-snug flex-1"
-                        style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+                        style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
                       >
                         {t(featureTranslationKeys[i])}
                       </span>
@@ -175,7 +177,7 @@ export function LumberVeneerPage() {
           <div className="bg-gradient-to-br from-[#2D1F1A] to-[#1A120F] rounded-3xl p-10 border border-[#C4A57B]/15">
             <h2
               className="text-3xl text-[#D4C5B0] mb-6"
-              style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+              style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
             >
               {t('lumber.about_title')}
             </h2>
@@ -191,7 +193,7 @@ export function LumberVeneerPage() {
         <div className="max-w-7xl mx-auto bg-gradient-to-br from-[#2D1F1A] to-[#3E2723] rounded-3xl p-12 text-center border border-[#C4A57B]/20">
           <h3
             className="text-4xl text-[#D4C5B0] mb-4"
-            style={{ fontFamily: "Cormorant, serif", fontWeight: 600 }}
+            style={{ fontFamily: "Cormorant, Cairo, serif", fontWeight: 600 }}
           >
             {t('lumber.cta_title')}
           </h3>
