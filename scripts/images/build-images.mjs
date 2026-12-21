@@ -26,10 +26,10 @@ const CONCURRENCY = 4;
 
 /** Responsive width profiles, chosen by how large each image is displayed in the UI. */
 const PROFILES = {
-  door: { widths: [400, 800, 1200], quality: 80 },
+  door: { widths: [400, 800, 1200], quality: 85 } },
   flooring: { widths: [400, 800, 1200], quality: 80 },
-  gallery: { widths: [640, 1280, 1920], quality: 80 },
-  hero: { widths: [480, 800, 1200], quality: 82 },
+  gallery: { widths: [640, 1280, 1920], quality: 85 } },
+  hero: { widths: [480, 800, 1200], quality: 90 } },
   'home-wide': { widths: [400, 800], quality: 80 },
   feature: { widths: [640, 1024, 1400], quality: 80 },
   lumber: { widths: [640, 1024, 1400], quality: 80 },
